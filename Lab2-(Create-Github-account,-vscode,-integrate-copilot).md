@@ -25,6 +25,12 @@ To add copilot with visual code studio first we want to install github copilot f
 
 <img width="923" height="445" alt="image" src="https://github.com/user-attachments/assets/dcdfc5a7-e36f-4ba8-a3cb-048637909b2d" />
 
+Ones we sign up successfully into the github account. we are able to use copilot with our github account and also with Visual code studio.
+
+To Check github copilot working or not go the view menu and click on chat option.
+
+<img width="1366" height="680" alt="image" src="https://github.com/user-attachments/assets/6c0b2d97-1542-4233-a2e0-78cf5c67d381" />
+
 
 
 
