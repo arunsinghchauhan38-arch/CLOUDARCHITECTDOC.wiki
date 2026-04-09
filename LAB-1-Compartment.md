@@ -31,4 +31,49 @@ Steps we follow to create a compartment under the root compartment
 
 <img width="1366" height="604" alt="image" src="https://github.com/user-attachments/assets/8160fac4-8188-49ed-81f4-1687c9e8b4b2" />
 
+* Step- 4 Click on root compartment for make child compartment
 
+<img width="1002" height="696" alt="image" src="https://github.com/user-attachments/assets/52cc78e6-1dbd-4dcb-8a86-dbfb0deab362" />
+
+* Step- 5 Now Click on create compartment for create a child compartment.
+
+<img width="1338" height="627" alt="image" src="https://github.com/user-attachments/assets/8e7d6083-cc5a-4037-b09f-f3bfcec3fbb5" />
+
+* Step- 6 Enter the name of child compartment, Description of child compartment for which work its make and select the parent compartment as root compartment. after filling the all details click on ****Create Compartment.****
+
+<img width="1343" height="489" alt="image" src="https://github.com/user-attachments/assets/0355db7d-2845-406f-a036-27425aa8c557" />
+
+After Creating a child compartment we will start creating the service level compartment.
+
+* Step- 7 Click on the Child Compartment recently we make - flipkartaap and create the services.
+
+<img width="1342" height="567" alt="image" src="https://github.com/user-attachments/assets/45668b3f-523b-49e8-8df3-79b4d6a096e0" />
+
+
+<img width="1342" height="547" alt="image" src="https://github.com/user-attachments/assets/fa25a2c6-5213-4b7e-99bd-b38b39750db0" />
+
+* Step - 8 Fill the Name of the Service, Description and select the perent compartment as "flipkartapp". because we create service compartment into the child compartment. after in click or create compartment button.
+
+<img width="1366" height="561" alt="image" src="https://github.com/user-attachments/assets/50edb16c-34ed-4fe2-a521-68abe3bdec52" />
+
+* Step- 9 Now we create another service compartment into the child compartment.
+
+<img width="1330" height="585" alt="image" src="https://github.com/user-attachments/assets/ffb4d839-e2b5-426f-b4c5-0325732f657f" />
+
+<img width="1326" height="602" alt="image" src="https://github.com/user-attachments/assets/d08260ca-368f-47ef-b4b9-52890e92cd17" />
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+***
