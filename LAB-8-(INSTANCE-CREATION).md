@@ -126,12 +126,69 @@ In Oracle Cloud Infrastructure (OCI), the term instance type refers to the kind 
 <img width="1078" height="259" alt="image" src="https://github.com/user-attachments/assets/3468b030-e8ed-4a16-996d-d3316ed1e5e5" />
 
 ### Shape series
-In This option we select AMD as processor due to his flexiblity. 
+In this option we select AMD as processor due to his flexiblity. 
 
 <img width="1068" height="225" alt="image" src="https://github.com/user-attachments/assets/69088e0a-1d7a-412e-a8ee-3b4d47eea02a" />
 
 
 <img width="1078" height="397" alt="image" src="https://github.com/user-attachments/assets/a06cc0e7-386b-47f6-bc52-59b86802cb5a" />
 
+### Shape Name 
 
+In this option we select   VM.Standard.E5.Flex because this a latest one cpu and in this we can increase the number of ocpu as per our requirement and also increase memory. 
+
+<img width="2070" height="751" alt="image" src="https://github.com/user-attachments/assets/3cf764ab-6db9-4d58-b218-bd8443d40ec0" />
+
+## Step-7. Security 
+we do not change anything in security options.  we leave it by default mode. 
+
+## Step-8. Networking
+In this step we setup networking for our instance 
+
+1. **Primary network:** we go with Select existing virtual cloud network because we already create it. 
+
+* In Virtual Cloud Compartment we select Hub_Network_Compartment by going through parent compartment in every time.
+
+* In virtual cloud network we select HUB_COMPARTMENT  
+
+
+<img width="1351" height="452" alt="image" src="https://github.com/user-attachments/assets/426b04ee-9386-4db7-8995-54befc2d81d7" />
+
+**Subnet**
+
+* Select existing subnet
+
+<img width="1353" height="172" alt="image" src="https://github.com/user-attachments/assets/b5a54fcf-4f4b-45df-99a0-cd12bacfc80a" />
+
+
+**Private IPv4 address assignment**
+
+* Private IPv4 address : In this option we select **Automatically assign private IPv4 address** . OCI assign us automatically an private ip.  
+
+<img width="1348" height="408" alt="image" src="https://github.com/user-attachments/assets/cac84867-f196-4a88-b7d9-9230bb9d0fec" />
+
+<img width="1350" height="448" alt="image" src="https://github.com/user-attachments/assets/343dfd7a-6e85-4a27-af31-e86eb22c5fc1" />
+
+**Add SSH keys**
+
+In Oracle Cloud Infrastructure (OCI), SSH keys are a secure way to access your compute instances remotely — without using passwords.
+
+Here’s the meaning in simple terms:
+
+SSH (Secure Shell) is a protocol that lets you log in to a Linux server safely over the internet.
+
+SSH keys are like digital “locks and keys.”
+
+The public key is stored in OCI when you create your instance.
+
+The private key stays on your computer.
+
+When you connect to your instance, OCI checks that your private key matches the public key — if it does, you’re allowed in.
+
+
+**Generate a key pair for me:** When we create VCM first time that time we select this option. in this option we generate two type of key 1. Private key & 2. Public key. 
+
+Both Key work for each other because its like a lock and key in a simple language. for example if we want to connect with our vcm so we need a private key for login if we have not a key so we not able to login in our virtual machine. 
+
+Private key stored in your local computer drive and Public key saved inside your vcm server. With combination of both sever will work. 
 
