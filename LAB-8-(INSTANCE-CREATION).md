@@ -188,7 +188,78 @@ When you connect to your instance, OCI checks that your private key matches the 
 
 **Generate a key pair for me:** When we create VCM first time that time we select this option. in this option we generate two type of key 1. Private key & 2. Public key. 
 
+When we generate key both key first time so we save both key in our system. 
+
 Both Key work for each other because its like a lock and key in a simple language. for example if we want to connect with our vcm so we need a private key for login if we have not a key so we not able to login in our virtual machine. 
 
 Private key stored in your local computer drive and Public key saved inside your vcm server. With combination of both sever will work. 
+
+
+<img width="1813" height="688" alt="image" src="https://github.com/user-attachments/assets/7bbd84e4-c750-42d1-a7a2-492463c7a4f1" />
+
+## Step-9 Storage
+
+**Boot Valume
+
+In Oracle Cloud Infrastructure (OCI), a boot volume is the primary storage disk that contains the operating system and is automatically created when you launch a compute instance. It is essential for starting (booting) the instance, unlike block volumes which are used for additional data storage.
+
+<img width="1813" height="798" alt="image" src="https://github.com/user-attachments/assets/10da9a69-088d-49f3-85ce-dbe0b1f892bd" />
+
+After Set Boot Valume in storage we process for further move and click on create and review details carefully and filal click on create. when we process for create its take a time for creating the instance and showing **provisioning**. 
+
+<img width="2131" height="711" alt="image" src="https://github.com/user-attachments/assets/eb42cedc-1d21-403a-86ca-9562e9073c9e" />
+
+When we check after some time its created succesfully and showing us as a **Running**
+
+<img width="1808" height="827" alt="image" src="https://github.com/user-attachments/assets/955cfa87-c4b5-42dc-823b-d17c2310df92" />
+
+We will check all the details in our instance section. 
+
+<img width="2122" height="786" alt="image" src="https://github.com/user-attachments/assets/e7726329-cd5d-4ac2-b4d0-42a62a305f9a" />
+
+<img width="2092" height="860" alt="image" src="https://github.com/user-attachments/assets/61f3d3ea-be20-465c-b4be-c5a1bb5bf3e6" />
+
+<img width="2113" height="872" alt="image" src="https://github.com/user-attachments/assets/a047ad39-8238-46d7-bad8-f90c5b728a60" />
+
+<img width="2100" height="823" alt="image" src="https://github.com/user-attachments/assets/f22267cb-3333-463c-9a8e-f7222d4fbb5f" />
+
+<img width="2113" height="758" alt="image" src="https://github.com/user-attachments/assets/81daf667-116f-4c10-b18f-c4501fd748e3" />
+
+<img width="2113" height="748" alt="image" src="https://github.com/user-attachments/assets/1f2f022b-3e2c-4cc8-b836-1e6581aa21fe" />
+
+<img width="2128" height="886" alt="image" src="https://github.com/user-attachments/assets/cc38b51e-5e3d-4c62-ba4d-a73085221768" />
+
+## Step-10. Login in Server by Using Putty Application 
+
+1. Before login in our server we want to convert our public key into the ppk. formate. for this we use **Putty Key Generator**
+
+First we open Putty key Generator and Load our private key into the putty software and Save Private key in our computer. 
+
+<img width="616" height="662" alt="image" src="https://github.com/user-attachments/assets/9a733871-c2c8-460a-9491-f851a951a271" />
+
+<img width="598" height="469" alt="image" src="https://github.com/user-attachments/assets/8fa9e064-d63e-4c3c-8d95-4bd01340df83" />
+
+2. **Now we setup our putty application for server login** 
+ 
+We enter our public ip into the Host Name (IP Address) -
+
+<img width="708" height="685" alt="image" src="https://github.com/user-attachments/assets/967fa5b7-1222-41e0-9ebe-b08b72e97bea" />
+ 
+**Now we configure SSH Key into the SSH - Auth - Credentials  and insert our private key by click into Browse button.** 
+
+<img width="703" height="685" alt="image" src="https://github.com/user-attachments/assets/e8fee3bb-bf87-47e5-9471-318e3251fed3" />
+
+After Successfully enter the private key into the putty we can now process for login by click on Open button. 
+
+<img width="703" height="685" alt="image" src="https://github.com/user-attachments/assets/5b1ade12-0cb4-461d-adf3-e782ba8a907c" />
+
+ 
+<img width="1030" height="647" alt="image" src="https://github.com/user-attachments/assets/7b84b53d-a38e-48b1-9b6e-3648be923076" />
+
+<img width="1024" height="647" alt="image" src="https://github.com/user-attachments/assets/b2d9fd97-2405-45df-b014-bd75714e32ae" />
+
+<img width="1028" height="653" alt="image" src="https://github.com/user-attachments/assets/5ce46183-2826-4560-bb9a-72e6ef9cdce6" />
+
+**Note :- In this our default user name is opc, when we enter this into the login window and press enter its login into the our server without asking for the password. becuaes its already stored into the our server.**  
+
 
