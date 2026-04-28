@@ -26,7 +26,39 @@ In Oracle Cloud Infrastructure (OCI), a Block Volume is a managed, high‑perfor
 
 ## Steps to Create Block Volume
 
-**Step 1** Goto Burger Menu then click on **Storage** and now click on **Block Volumes**
+### **Step 1** 
+Goto Burger Menu then click on **Storage** and now click on **Block Volumes**
 
 <img width="1354" height="477" alt="image" src="https://github.com/user-attachments/assets/375619aa-5e1b-4c02-9035-ad9d51707f79" />
+
+### Step 2
+Select Compartment - **Hub_compute_and_storage_compartment** and click on **Create Block Volume** Button
+
+<img width="1363" height="455" alt="image" src="https://github.com/user-attachments/assets/a84af1f0-9a2b-4096-abe7-76c93020d956" />
+
+### Step 3
+
+Fill Details and select compartment where we create our block volume-**Hub_compute_and_storage_compartment** and select avaiblility domin **(AD-1)**
+
+<img width="1340" height="298" alt="image" src="https://github.com/user-attachments/assets/a8cb0047-b681-4026-a260-e5c3ffe2ee41" />
+
+### Step 4
+
+Now in Volume size and performance we select **Custom** tab because we choose Volume Size as per our application requirement. Here we create **50 GB** Volume size. 
+
+**Note** :-  In Block Volume, volume size chargeable when we create it. so choose volume size very carefully when we create block volume. 
+
+<img width="1350" height="212" alt="image" src="https://github.com/user-attachments/assets/82dad1f5-4163-458a-a438-da043212d906" />
+
+### Step 5
+
+In Backup policies we first select our backup policy compartment as **hub_compute_and_storage_compartment** and in Select Backup Policy we select **Gold**
+
+<img width="1347" height="275" alt="image" src="https://github.com/user-attachments/assets/85022775-46bc-42e5-a578-634c1351c930" />
+
+<img width="1342" height="211" alt="image" src="https://github.com/user-attachments/assets/93abfe16-cd6b-4985-89de-c91121489de8" />
+
+
+
+
 
