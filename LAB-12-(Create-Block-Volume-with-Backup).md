@@ -100,7 +100,81 @@ lsblk
 
 **Attach Block Volume**
  
-to attache block volume we goto the created block volume and click on avaialbe ... 3 dot and click on iSCSI /Pv4 Commands & Information 
+to attach block volume we go to the created block volume and click on avaialbe ... 3 dot and click on iSCSI /Pv4 Commands & Information
+and copy all 3 command and paste into the putty
 
 
 <img width="1031" height="428" alt="image" src="https://github.com/user-attachments/assets/51b8ace8-05b3-455c-bf8e-f057f19464e9" />
+
+
+<img width="1149" height="1097" alt="image" src="https://github.com/user-attachments/assets/515b6c58-f964-4baf-8ceb-4c14bc8641a7" />
+
+Now we can run the command df-h to check if this volume is showing or not
+
+```
+df -h
+```
+
+<img width="995" height="325" alt="image" src="https://github.com/user-attachments/assets/39843bcd-0f69-4618-b629-63d3478c6a46" />
+
+Its is still not showing, so now we have to mount this volume to be ready for the use.
+
+To Create a new partition and format the disk, we run the command fdisk /dev/sdb and type m for help
+
+```
+fdisk /dev/sdb
+```
+
+
+<img width="919" height="247" alt="image" src="https://github.com/user-attachments/assets/e866b8b6-33b1-473a-a792-fd76047f4bd3" />
+
+<img width="2064" height="1020" alt="image" src="https://github.com/user-attachments/assets/412f9488-ca8a-4e99-96b7-8de6a89bf89a" />
+
+
+<img width="1117" height="1106" alt="image" src="https://github.com/user-attachments/assets/c28b694d-8900-449d-b02b-776118f7c04f" />
+
+Now press N to create new partition, select the default options, and type w to save the changes
+
+<img width="1317" height="302" alt="image" src="https://github.com/user-attachments/assets/a5facada-7f80-424e-9418-3e1bd0eeaab2" />
+
+
+<img width="1317" height="301" alt="image" src="https://github.com/user-attachments/assets/e2630a19-fb31-4992-9de5-765a7fdd7783" />
+
+<img width="1335" height="435" alt="image" src="https://github.com/user-attachments/assets/b6e28e09-e0db-4076-bb8d-1ba6a4abf832" />
+
+<img width="1260" height="488" alt="image" src="https://github.com/user-attachments/assets/7a628518-cdf1-45fe-9dcf-f1119892e19f" />
+
+
+Now we Create physical volume, to create it run the command 
+
+```
+pvcreate /dev/sdb1
+```
+after this command to display the created physical volume use command
+
+```
+pvdisplay /dev/sdb1
+```
+
+<img width="1189" height="456" alt="image" src="https://github.com/user-attachments/assets/21b2e18b-3f96-444b-a5b0-cfe10cf54dbd" />
+
+<img width="799" height="293" alt="image" src="https://github.com/user-attachments/assets/e9d20d0d-d030-4a05-9d65-c34890eb6ee3" />
+
+Now we create a Volume Group for this run command
+
+```
+vgcreate vg_u01 /dev/sdb1
+```
+After this to display the created Volume group
+
+```
+vgdisplay vg_u01
+```
+<img width="708" height="107" alt="image" src="https://github.com/user-attachments/assets/f65d0395-f878-4ecd-871c-48ae3caf5395" />
+
+
+<img width="960" height="539" alt="image" src="https://github.com/user-attachments/assets/2f068a7c-465d-47c8-8215-c4785b5f8219" />
+
+
+
+
