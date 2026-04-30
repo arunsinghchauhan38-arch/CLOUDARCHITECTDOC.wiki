@@ -175,6 +175,62 @@ vgdisplay vg_u01
 
 <img width="960" height="539" alt="image" src="https://github.com/user-attachments/assets/2f068a7c-465d-47c8-8215-c4785b5f8219" />
 
+Here Number 12799 represents the extent size in the volume group vg_u01. Each extent equal to 4MB. so this would create a logical volume of approximately 51.2GB (12799 extents* 4MB per extents)
+
+Next we create logical volume and map it to our volume group. Use command to create logical volume is
+
+```
+lvcreate -l 12799 -n lv_u01 vg_u01
+```
+<img width="900" height="97" alt="image" src="https://github.com/user-attachments/assets/17cbf189-b0fa-4f83-8902-276c2a76fca6" />
+
+<img width="841" height="302" alt="image" src="https://github.com/user-attachments/assets/9fb74247-00b7-4843-89cc-04308d3e4b35" />
+
+To check, logical volume is created inside our volume group run the command 
+
+```
+ls -l /dev/mapper/vg_u01-lv_u01
+```
+
+<img width="1025" height="83" alt="image" src="https://github.com/user-attachments/assets/15e18274-b1d2-4211-ac7d-ed56b7ee200c" />
+
+
+Now Run the command to format the logical volume using a file system
+
+```
+mkfs.ext4 /dev/mapper/vg_u01-lv_u01
+```
+
+<img width="1116" height="361" alt="image" src="https://github.com/user-attachments/assets/7b6cb497-8d49-442f-b5a5-ec2f8e9a77c1" />
+
+Now we create a Directory and mount the logical volume **mkdir/u01** and mount ext4 file system
+
+```
+mkdir /u01
+```
+<img width="905" height="689" alt="image" src="https://github.com/user-attachments/assets/cc2d0473-4450-42ef-b885-8855f98eb579" />
+
+<img width="1172" height="328" alt="image" src="https://github.com/user-attachments/assets/cbae76ec-7c8c-44a8-9f85-c9fb3f6800b6" />
+
+```
+mount -t ext4 /dev/mapper/vg_u01-lv_u01 /u01
+```
+
+<img width="1060" height="402" alt="image" src="https://github.com/user-attachments/assets/4ebf15af-ce4e-4c0c-98a8-2c9634d521e8" />
+
+<img width="947" height="305" alt="image" src="https://github.com/user-attachments/assets/7d0522e1-0ce3-4556-ba47-32b6c5a8b7ce" />
+
+final step is to mount volume permanently. for mounting we run the command vi/etc/fstab or else after server reboot this volume will be removed.
+
+```
+vi /etc/fstab
+```
+
+
+
+
+
+
 
 
 
