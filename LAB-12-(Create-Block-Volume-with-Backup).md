@@ -226,6 +226,52 @@ final step is to mount volume permanently. for mounting we run the command vi/et
 vi /etc/fstab
 ```
 
+<img width="1592" height="1099" alt="image" src="https://github.com/user-attachments/assets/cfc756f2-53a1-4a14-b74e-994f4acfd802" />
+
+The fstab file now open in vi editor now we need to add a command into the last line of the editor **/dev/mapper/vg_u01-lv_u01 /u01 ext4 defaults,_netdev,nofail 0 2** and save the file. 
+
+for write in vi editor we use  **press Esc key + i + press Enter key** 
+
+To save (:wq!)  **press Esc key + : + wq + ! + press Enter key**
+
+```
+/dev/mapper/vg_u01-lv_u01 /u01 ext4 defaults,_netdev,nofail 0 2
+```
+<img width="2083" height="1097" alt="image" src="https://github.com/user-attachments/assets/c16e3d8b-4559-4eb0-9463-63af48bd8c05" />
+
+<img width="1666" height="1096" alt="image" src="https://github.com/user-attachments/assets/bfb3f7c0-d006-4edf-a446-7c790404afd1" />
+
+Now run the mount -a command, if no error after the command so it means our volume mounted successfully. after this run command df -h
+
+```
+mount -a
+```
+
+```
+df -h
+```
+<img width="1056" height="375" alt="image" src="https://github.com/user-attachments/assets/054dcc33-655a-45ed-9c54-0bf9be8eeb5d" />
+
+After done everything  we need to reboot the instance server. 
+
+To Reboot the Instance : Go to Instance - Bastion-server-actions -click on Reboot - Click on check box force reboot and finally click on reboot.
+
+<img width="2125" height="869" alt="image" src="https://github.com/user-attachments/assets/d235b50c-318a-4e99-bdee-2d2014ab5066" />
+
+<img width="1706" height="860" alt="image" src="https://github.com/user-attachments/assets/56f38b19-c36b-4839-b78c-0597817194fd" />
+
+<img width="2092" height="858" alt="image" src="https://github.com/user-attachments/assets/21f102b5-e673-450f-a619-beb2d78f67ca" />
+
+<img width="2117" height="941" alt="image" src="https://github.com/user-attachments/assets/fe62ca29-7425-4194-ba1d-ab6c72d99115" />
+ 
+
+
+
+
+
+
+
+
 
 
 
