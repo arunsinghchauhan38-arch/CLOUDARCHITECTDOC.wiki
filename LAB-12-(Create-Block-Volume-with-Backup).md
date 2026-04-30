@@ -58,7 +58,49 @@ In Backup policies we first select our backup policy compartment as **hub_comput
 
 <img width="1342" height="211" alt="image" src="https://github.com/user-attachments/assets/93abfe16-cd6b-4985-89de-c91121489de8" />
 
+### Step 6
+Now we attached instances with our created block volume 
+
+Goto Bastion-Block Volume, inside it click on Attached instances 
+
+<img width="2110" height="915" alt="image" src="https://github.com/user-attachments/assets/4bb28527-b841-4eba-8c14-b3f60a1b50bf" />
+
+Now Click on Attached instance 
+
+<img width="1686" height="610" alt="image" src="https://github.com/user-attachments/assets/c24e36a1-bdc5-4206-9960-9fd22b5ea4bf" />
 
 
+<img width="1686" height="610" alt="image" src="https://github.com/user-attachments/assets/39f062e4-479f-4297-82ff-faa80f6800e0" />
+
+Now we Select Attachement type  **iSCSI** this storage protocol work with the multipal operatiog systems like Window,linux,redhat etc.
+ 
+<img width="1689" height="359" alt="image" src="https://github.com/user-attachments/assets/873389f0-c057-4ec7-807a-94a332870aeb" />
+
+Next we select Access Type : **Read/Write**
+
+<img width="1685" height="329" alt="image" src="https://github.com/user-attachments/assets/ab032b01-ee9a-4985-8381-020f35205c0a" />
+
+Next, now select instance , after this click on attach
+
+<img width="1674" height="638" alt="image" src="https://github.com/user-attachments/assets/b163e628-3781-4768-9ed5-011fea270def" />
+
+<img width="884" height="320" alt="image" src="https://github.com/user-attachments/assets/78521d15-96e7-4328-826b-65ee1acab50d" />
+
+<img width="1731" height="699" alt="image" src="https://github.com/user-attachments/assets/e92a64f0-ba3e-494a-a550-6f1bca0c89fa" />
+
+Now we attach block volume by use of putty application
+
+First login into the putty applicaiton and run command 
+
+```
+lsblk
+```
+
+<img width="1031" height="428" alt="image" src="https://github.com/user-attachments/assets/51b8ace8-05b3-455c-bf8e-f057f19464e9" />
+
+**Attach Block Volume**
+ 
+to attache block volume we goto the created block volume and click on avaialbe ... 3 dot and click on iSCSI /Pv4 Commands & Information 
 
 
+<img width="1031" height="428" alt="image" src="https://github.com/user-attachments/assets/51b8ace8-05b3-455c-bf8e-f057f19464e9" />
