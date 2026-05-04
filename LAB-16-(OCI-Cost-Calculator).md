@@ -63,3 +63,21 @@ Now its show us estimate cost of our required virtual machine
 if we want this virtual machine for 24 hrs so its cost will change. 
 
 <img width="1302" height="186" alt="image" src="https://github.com/user-attachments/assets/7d487d96-4735-48e1-b2d1-ee4400f5b5be" />
+
+### Step 5
+
+Now we add Block Volume 
+
+Clck on Add configuration Button and search for Block volume and click on load button to load 
+
+<img width="743" height="528" alt="image" src="https://github.com/user-attachments/assets/6f92cd39-0335-4af8-8ffd-544be4e757b5" />
+
+Now we fill 100 gb storage capacity see the cost of it.
+
+<img width="1279" height="316" alt="image" src="https://github.com/user-attachments/assets/caba0430-f7af-483b-8462-d4f3d9515e15" />
+
+
+
+
+
+
