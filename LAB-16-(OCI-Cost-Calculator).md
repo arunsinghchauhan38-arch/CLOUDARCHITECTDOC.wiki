@@ -77,6 +77,14 @@ Now we fill 100 gb storage capacity see the cost of it.
 <img width="1279" height="316" alt="image" src="https://github.com/user-attachments/assets/caba0430-f7af-483b-8462-d4f3d9515e15" />
 
 
+Here its show us  the overall cost of virtual machine and block volume for the period of 2 hrs in a day for 1 instance.
+
+<img width="1352" height="330" alt="image" src="https://github.com/user-attachments/assets/23199d0c-6ab1-4f8d-b38d-53efc246822a" />
+
+if we want to know the estimated cost for the month for virtual machine and block volume. we can costomize it by edit option. 
+
+<img width="1322" height="323" alt="image" src="https://github.com/user-attachments/assets/6910e092-4b70-440d-8317-4e509b72cf70" />
+
 
 
 
