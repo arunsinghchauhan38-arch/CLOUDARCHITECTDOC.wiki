@@ -5,58 +5,64 @@ In Oracle Cloud Infrastructure (OCI), Object Storage configuration refers to the
 ## Core Components of Object Storage Configuration
 
 ### 1. Buckets
-Buckets are logical containers for objects (files).
+* Buckets are logical containers for objects (files).
 
-You configure:
+* You configure:
 
-Name (unique within a namespace).
+> Name (unique within a namespace).
 
-Compartment (to organize resources).
+> Compartment (to organize resources).
 
-Storage tier (Standard or Archive).
+> Storage tier (Standard or Archive).
 
-Encryption (default is Oracle-managed keys, but you can use your own).
+> Encryption (default is Oracle-managed keys, but you can use your own).
 
 
 
 ### 2. Namespaces
-Each tenancy has a unique namespace
 
-The namespace is part of the Object Storage URL and ensures uniqueness across regions.
+* Each tenancy has a unique namespace
 
-3. Access Control
-Managed through OCI Identity and Access Management (IAM).
+* The namespace is part of the Object Storage URL and ensures uniqueness across regions.
 
-You define policies to grant users/groups permissions like:
+### 3. Access Control
 
-read buckets
+* Managed through OCI Identity and Access Management (IAM).
 
-manage objects
+* You define policies to grant users/groups permissions like:
 
-write objects
+* read buckets
 
-Fine-grained access can be controlled with pre-authenticated requests or PARs.
+* manage objects
 
-4. Authentication
-Options include:
+* write objects
 
-Console access (via OCI web interface).
+* Fine-grained access can be controlled with pre-authenticated requests or PARs.
 
-Auth tokens (for CLI or SDKs).
-API keys (for programmatic access).
+### 4. Authentication 
 
-Pre-authenticated requests (temporary public access).
+* Options include:
 
-5. Lifecycle Rules
-Automate object transitions:
+> Console access (via OCI web interface).
 
-Move objects to Archive Storage after a set time.
+> Auth tokens (for CLI or SDKs).
 
-Delete objects after retention periods.
+> API keys (for programmatic access).
 
-Helps with compliance and cost optimization.
+> Pre-authenticated requests (temporary public access).
 
-6. Networking & Security
-Configure private endpoints if you want Object Storage accessible only within your VCN.
+### 5. Lifecycle Rules
 
-Use encryption at rest and in transit (enabled by default).
+* Automate object transitions:
+
+* Move objects to Archive Storage after a set time.
+
+* Delete objects after retention periods.
+
+* Helps with compliance and cost optimization.
+
+### 6. Networking & Security
+
+* Configure private endpoints if you want Object Storage accessible only within your VCN.
+
+* Use encryption at rest and in transit (enabled by default).
