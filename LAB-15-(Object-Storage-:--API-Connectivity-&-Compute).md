@@ -73,6 +73,7 @@ oci os object put -bn Test-bucket --file scripts05052026.tar
 <img width="1900" height="426" alt="image" src="https://github.com/user-attachments/assets/0d499a64-860d-4827-8397-c0fae583d20c" />
 
 
+<img width="1070" height="144" alt="image" src="https://github.com/user-attachments/assets/d6e19afd-e1fe-4fae-b60a-49a8073732ef" />
 
 
 
