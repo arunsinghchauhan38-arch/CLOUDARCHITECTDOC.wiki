@@ -1,1 +1,1 @@
-Welcome to the CLOUDARCHITECTDOC wiki!
+Welcome to the CLOUD ARCHITECT DOCUMENT wiki!
