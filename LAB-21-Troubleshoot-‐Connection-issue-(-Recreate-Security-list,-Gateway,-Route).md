@@ -34,4 +34,4 @@ Click on Default Security List for HUB_NETWORK and after this click on security 
 
 <img width="1347" height="536" alt="image" src="https://github.com/user-attachments/assets/e9fa0b63-52fc-48dd-aa07-d70f67dd6868" />
 
-
+Inside the Default Security List for HUB_NETWORK we found 2 importent rules for instance connectivity
