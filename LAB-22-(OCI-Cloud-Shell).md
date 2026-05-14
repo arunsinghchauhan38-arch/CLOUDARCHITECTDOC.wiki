@@ -46,6 +46,12 @@ Its like a putty application we are able to do all commands here.
 
 <img width="1370" height="550" alt="image" src="https://github.com/user-attachments/assets/12a10673-39b5-4ddd-902e-f0c5fd69f8f3" />
 
+Now Click on **Create private network defination**
+
+<img width="903" height="555" alt="image" src="https://github.com/user-attachments/assets/8dd84506-5c44-4f16-9d65-55d34b354440" />
+
+## Step 3. 
+<img width="443" height="548" alt="image" src="https://github.com/user-attachments/assets/54aa77e2-d979-4e89-addf-d07a12824cb7" />
 
 
 
