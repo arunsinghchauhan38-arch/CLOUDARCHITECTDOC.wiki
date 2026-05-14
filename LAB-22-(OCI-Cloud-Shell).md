@@ -42,6 +42,9 @@ Its like a putty application we are able to do all commands here.
 
 <img width="1912" height="497" alt="image" src="https://github.com/user-attachments/assets/b360852e-05e0-4e29-b5c3-5c7602630f4f" />
 
+## Step 2. Now we change Network public to Private Network Defination List
+
+<img width="1370" height="550" alt="image" src="https://github.com/user-attachments/assets/12a10673-39b5-4ddd-902e-f0c5fd69f8f3" />
 
 
 
