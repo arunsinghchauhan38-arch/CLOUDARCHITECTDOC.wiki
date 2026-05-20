@@ -44,4 +44,19 @@ Note :- Into the Create Vault a option Named **Make it a virtual private vault**
 <img width="1357" height="481" alt="image" src="https://github.com/user-attachments/assets/4ed77938-f56f-4d70-967d-f842e6f37214" />
 
 
+## Steps to Create Encryption Key in Vault 
+
+### 1. Go to Created Vault and click on Created Vault ""Test_vault" and click on  "Master encryption keys" and after click on "Create key"
+
+<img width="1354" height="549" alt="image" src="https://github.com/user-attachments/assets/539e4794-3c1b-4c60-b22e-9dd5c9373f11" />
+
+<img width="1355" height="556" alt="image" src="https://github.com/user-attachments/assets/a78e053a-565c-42e4-8e94-f785089c7b57" />
+
+### 2. In Protection Mode select "Software" , In Key Shape Algorithm select - "AES (Symmetric key used for Encrypt and Decrypt)", In Key Shape length select 256 bits. and click on create.
+
+<img width="1348" height="551" alt="image" src="https://github.com/user-attachments/assets/0fb466fc-829a-4618-9edc-2ec6d829a721" />
+
+<img width="1345" height="486" alt="image" src="https://github.com/user-attachments/assets/8de531eb-d9fc-4e31-91b5-6537a61a9978" />
+
+
 
