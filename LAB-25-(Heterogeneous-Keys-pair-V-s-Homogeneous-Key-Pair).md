@@ -4,7 +4,19 @@ In Oracle Cloud Infrastructure (OCI), a homogeneous key pair means both keys are
 
 ## 🔄 Heterogeneous Key Pair in OCI
 
-**Definition**: Keys of different types or algorithms used together.
+**Definition**: Private and public keys use different cryptographic algorithms — for example, RSA private key with ECC public key.
+
+**Authentication Path**
+
+1. Key Generation → Keys created using different algorithms (RSA + ECC).
+
+2. User Signs Data → Private key (RSA) signs the message.
+
+3. Transmission → Signed message sent to the server.
+
+4. Hybrid Verification → Server uses ECC public key and hybrid cryptographic logic to verify or decrypt.
+
+5. Access Granted → Verification succeeds through algorithm translation.
 
 **Examples in OCI:**
 
@@ -14,7 +26,6 @@ In Oracle Cloud Infrastructure (OCI), a homogeneous key pair means both keys are
 
 * External Key Management (HYOK): OCI Vault integrates with third-party HSMs, allowing different key types to coexist.
 
-
 ### Advantages:
 
 * Algorithm diversity: Protects against vulnerabilities in a single algorithm.
@@ -23,11 +34,47 @@ In Oracle Cloud Infrastructure (OCI), a homogeneous key pair means both keys are
 
 * Flexibility: Useful in hybrid cloud or cross-platform environments.
 
+**Example Path**
 
+User (RSA Private Key) → Sign → OCI IAM (ECC Public Key) → Hybrid Verify → Access Granted
+
+**Use Case**
+
+* Cross-cloud or hybrid cryptography
+
+* Systems combining RSA for encryption and ECC for signatures
+
+* Multi-cloud federation setups
 
 ## 🔑 Homogeneous Key Pair in OCI
 
-**Definition:** Keys generated and managed using the same algorithm and type.
+**Definition:** Both keys (private and public) use the same cryptographic algorithm — for example, RSA–RSA or ECC–ECC.
+
+**Authentication Path**
+
+1. Key Generation → Both keys created using the same algorithm.
+
+2. User Signs Data → Private key signs the message (RSA signature).
+
+3. Transmission → Signed message sent to the server.
+
+4. Verification → Server verifies using the public key of the same algorithm.
+
+5. Access Granted → Successful verification grants access.
+
+**Example Path**
+
+Code
+
+**User (RSA Private Key) → Sign → OCI IAM (RSA Public Key) → Verify → Access Granted**
+
+**Use Case**
+
+* Standard IAM authentication
+
+* SSH connections
+
+* TLS handshakes
 
 **Examples in OCI:**
 
@@ -44,16 +91,7 @@ RSA public/private key pairs used for signing or encrypting data.
 * Performance: Optimized for OCI-native integrations.
 
 
+## ⚙️ Comparison Table
 
-
-
-
-
-
-
-
-
-
-
-
+<img width="907" height="310" alt="image" src="https://github.com/user-attachments/assets/4df7c35f-825d-4479-a491-f1ab041cf3ae" />
 
