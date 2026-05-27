@@ -112,4 +112,22 @@ in this option we can create list of value and use them when we need it without 
 <img width="1905" height="906" alt="image" src="https://github.com/user-attachments/assets/eb38b363-2ec7-4baf-b8db-9105d33a4b23" />
  
 
+### 3. now create another tag for app owner
+
+In this we create tag for the app owner and fill the name of owners.  
+
+<img width="1890" height="904" alt="image" src="https://github.com/user-attachments/assets/c73d041e-a834-4a1a-827a-bd21e137b310" />
+ 
+
+## Add tags
+
+### To add tags into the new instance or service we can go to create instance in basic information we found the tagging option. here click on add tag.
+
+<img width="1557" height="323" alt="image" src="https://github.com/user-attachments/assets/b635f243-dc12-450e-b9e9-9d49c32df9b7" />
+
+Here we can use tag as per the need and we also add multiple tags here.
+
+<img width="1566" height="495" alt="image" src="https://github.com/user-attachments/assets/75625036-62cc-45d7-bf22-fc5745a94d82" />
+
+
 
