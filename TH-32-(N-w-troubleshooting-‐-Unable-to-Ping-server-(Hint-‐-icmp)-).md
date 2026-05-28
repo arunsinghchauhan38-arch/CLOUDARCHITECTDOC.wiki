@@ -25,3 +25,4 @@ create the security list without adding any ingress rules or egress rules.
 
 <img width="1887" height="913" alt="image" src="https://github.com/user-attachments/assets/4878f2be-9723-4367-86ab-d5714ad47d0f" />
 
+<img width="1562" height="840" alt="image" src="https://github.com/user-attachments/assets/3a38aced-7653-453c-8d06-bce5dcff6496" />
