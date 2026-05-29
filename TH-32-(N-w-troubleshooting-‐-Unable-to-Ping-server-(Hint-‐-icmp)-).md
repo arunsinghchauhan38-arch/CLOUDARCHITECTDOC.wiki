@@ -89,7 +89,26 @@ Now we again try to ping google.com and in this time its response properly and h
 <img width="1066" height="625" alt="image" src="https://github.com/user-attachments/assets/e5bbd94f-6a1c-41bc-8adf-f95b15068f0d" />
 
 
+## server to server ping 
 
+### Here we try to ping Bastion_server with Bastion_test_server but we are not able to ping. 
+
+<img width="816" height="224" alt="image" src="https://github.com/user-attachments/assets/8041e38e-81da-419c-b04a-b773a3bb24f5" />
+
+### We add here ingress and egress rule in our security list for ping.
+
+### First we add ingress rule and here we add our source ip from bastion_server private ip 10.0.0.70/32 and select ip protocol as ICMP for ping.
+
+<img width="1901" height="912" alt="image" src="https://github.com/user-attachments/assets/ba2bfc26-43c0-46b8-acb1-4d71da843324" />
+
+
+### Now we add egress rules and here we add our destination ip from bastion_test_server private ip 10.0.0.54/32 and select ip protocol as ICMP for ping.
+
+<img width="1916" height="920" alt="image" src="https://github.com/user-attachments/assets/b1377a74-f8ac-4b61-b79d-c8e960921520" />
+
+### Now we try again to ping and this time we are successfully ping the bastion_server with bastion_test_server.
+
+<img width="765" height="452" alt="image" src="https://github.com/user-attachments/assets/f680a098-a48d-4341-aead-f39694384345" />
 
 
 
