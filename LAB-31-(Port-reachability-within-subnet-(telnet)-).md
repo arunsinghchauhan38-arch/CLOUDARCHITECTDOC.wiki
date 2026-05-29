@@ -42,4 +42,22 @@ As we see we are not able to download or install the telnet software because we 
 <img width="596" height="129" alt="image" src="https://github.com/user-attachments/assets/235b2d9c-2cc2-4a39-a017-a21f02cecdbf" />
 
 
+## Server to Server port connectivity by telnet
 
+Here we try to check  port connectivity of target ip address 10.0.0.54 with port range  22, but we can't connected. Because here ingress security rules not available.
+
+
+<img width="502" height="63" alt="image" src="https://github.com/user-attachments/assets/d02142ba-7266-44b2-b44e-185daa6df52b" />
+
+
+So first  here  we add ingress rule in security list
+
+<img width="1917" height="917" alt="image" src="https://github.com/user-attachments/assets/45c71de5-28e1-403b-bab3-8a24cef02781" />
+
+Now we can add egress rule in security list 
+
+<img width="1912" height="917" alt="image" src="https://github.com/user-attachments/assets/d419cddb-52e8-420f-98dc-4996794f541b" />
+
+Now we try to connect with telnet and this time we successfully connected with telnet
+
+<img width="823" height="176" alt="image" src="https://github.com/user-attachments/assets/94122e17-96df-4cea-a765-1aad40c23cc8" />
