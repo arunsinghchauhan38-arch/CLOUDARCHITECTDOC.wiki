@@ -1,6 +1,6 @@
 # Telnet vs Ping
 
-## PING
+## Ping
 
 In networking, ping is a diagnostic tool that checks whether one device can reach another across an IP network. It uses the ICMP (Internet Control Message Protocol) to send small packets called echo requests to a target host, and if the host is reachable, it responds with echo replies.
 
@@ -86,3 +86,7 @@ telnet 10.0.0.5 22
 
 4. If connection succeeds: The port is open and reachable, meaning the issue lies elsewhere (e.g., application misconfiguration).
 
+
+## Ping vs Telnet
+
+<img width="732" height="441" alt="image" src="https://github.com/user-attachments/assets/12c1ca46-12bf-41b0-bdc8-9ef97deb38fb" />
