@@ -130,4 +130,10 @@ Here we can use tag as per the need and we also add multiple tags here.
 <img width="1566" height="495" alt="image" src="https://github.com/user-attachments/assets/75625036-62cc-45d7-bf22-fc5745a94d82" />
 
 
+### Add Tags into service - Boot Volume 
 
+<img width="1542" height="870" alt="image" src="https://github.com/user-attachments/assets/3a93666b-759e-4147-b08a-d08d7560feb4" />
+
+<img width="1523" height="902" alt="image" src="https://github.com/user-attachments/assets/cc4005c1-1f17-4747-b34f-5a5bcfd42f56" />
+
+<img width="1558" height="822" alt="image" src="https://github.com/user-attachments/assets/2f208c79-cfee-4d8c-9506-941f030c57bd" />
