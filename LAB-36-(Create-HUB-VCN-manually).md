@@ -78,6 +78,8 @@ Go to Security and click on Create security list
 <img width="1893" height="897" alt="image" src="https://github.com/user-attachments/assets/ff3f0436-8931-47ed-8b1a-6d20064ddb8b" />
 
 
+<img width="1567" height="740" alt="image" src="https://github.com/user-attachments/assets/4eb5a439-4cff-466a-ad37-7b926c5aa0f4" />
+
 
 
 
