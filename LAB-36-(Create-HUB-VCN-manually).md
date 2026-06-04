@@ -77,10 +77,78 @@ Go to Security and click on Create security list
 
 <img width="1893" height="897" alt="image" src="https://github.com/user-attachments/assets/ff3f0436-8931-47ed-8b1a-6d20064ddb8b" />
 
+### Now we add security rules 
+
+1. First we add Ingress Rules, to add ingress rules click on add ingress rules
+
 
 <img width="1567" height="740" alt="image" src="https://github.com/user-attachments/assets/4eb5a439-4cff-466a-ad37-7b926c5aa0f4" />
 
+<img width="1900" height="899" alt="image" src="https://github.com/user-attachments/assets/76f87450-4e32-48d6-9934-69fd1c854a6f" />
+
+<img width="1537" height="747" alt="image" src="https://github.com/user-attachments/assets/bdc49ba8-60fd-4947-a570-6dc41e657fcc" />
+
+2. Now we add egress rules
+
+<img width="1510" height="443" alt="image" src="https://github.com/user-attachments/assets/53c93586-b380-4d1b-b44d-394a0dbe8b8b" />
+
+Here we allow all traffic 0.0.0.0/0
+
+<img width="1898" height="912" alt="image" src="https://github.com/user-attachments/assets/21e582c6-622c-4582-adcb-2cce37fb937b" />
+
+<img width="1516" height="467" alt="image" src="https://github.com/user-attachments/assets/b988c55f-3d68-4d81-a9d2-f92bbc8dc34a" />
+
+## 5. Create Subnet
+
+<img width="1581" height="728" alt="image" src="https://github.com/user-attachments/assets/f9a6654c-093f-4f36-b889-d65c24019099" />
+
+1. hub public subnet
+
+Name :- hub_manual_vcn_public_subnet
+
+* Create in compartment : Hub_Network_Compartment
+
+* Subnet type : Regional 
+
+* IPv4 CIDR Block : 10.0.0.0/25
+
+* IPv6 Prefixes : route table - hub_manual_vcn_pubsubnet_rt
+
+* Subnet Access : Public subnet
+
+* Security Lists : hub_manual_vcn_sl
+
+<img width="1882" height="661" alt="image" src="https://github.com/user-attachments/assets/e03ebbf6-f078-4d35-a975-613fe585f52b" />
+
+<img width="1885" height="708" alt="image" src="https://github.com/user-attachments/assets/4c1d4be3-f274-460c-ad54-b5ededd57553" />
+
+<img width="1893" height="793" alt="image" src="https://github.com/user-attachments/assets/cc5e6df1-2f5a-4ea8-b621-9596e0dbbe1b" />
 
 
+1. hub private subnet
+
+Name :- hub_manual_vcn_private_subnet
+
+* Create in compartment : Hub_Network_Compartment
+
+* Subnet type : Regional 
+
+* IPv4 CIDR Block : 10.0.0.128/25
+
+* IPv6 Prefixes : route table - hub_manual_vcn_pubsubnet_rt
+
+* Subnet Access : Private subnet
+
+* Security Lists : hub_manual_vcn_sl
+
+<img width="1901" height="671" alt="image" src="https://github.com/user-attachments/assets/2e8db9ab-e8f2-400a-9126-c01d8ad536a9" />
+
+<img width="1902" height="711" alt="image" src="https://github.com/user-attachments/assets/0f110ba1-d2ab-4bb6-ab4a-64c681ced231" />
+
+<img width="1887" height="801" alt="image" src="https://github.com/user-attachments/assets/04ad7bf4-5635-4bed-8a7f-c0e9a4265c67" />
+
+<img width="1570" height="795" alt="image" src="https://github.com/user-attachments/assets/b33f29d2-fe27-4177-a7c8-c0cd5e258878" />
+
+ 
 
 
