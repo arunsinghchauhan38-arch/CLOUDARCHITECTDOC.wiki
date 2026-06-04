@@ -81,12 +81,11 @@ Go to Security and click on Create security list
 
 1. First we add Ingress Rules, to add ingress rules click on add ingress rules
 
-
 <img width="1567" height="740" alt="image" src="https://github.com/user-attachments/assets/4eb5a439-4cff-466a-ad37-7b926c5aa0f4" />
 
 <img width="1900" height="899" alt="image" src="https://github.com/user-attachments/assets/76f87450-4e32-48d6-9934-69fd1c854a6f" />
 
-<img width="1537" height="747" alt="image" src="https://github.com/user-attachments/assets/bdc49ba8-60fd-4947-a570-6dc41e657fcc" />
+<img width="1537" height="832" alt="image" src="https://github.com/user-attachments/assets/168b6d7a-3ca5-4afe-a3fb-076b52b4c650" />
 
 2. Now we add egress rules
 
@@ -102,9 +101,9 @@ Here we allow all traffic 0.0.0.0/0
 
 <img width="1581" height="728" alt="image" src="https://github.com/user-attachments/assets/f9a6654c-093f-4f36-b889-d65c24019099" />
 
-1. hub public subnet
+### 1. hub public subnet
 
-Name :- hub_manual_vcn_public_subnet
+* Name :- hub_manual_vcn_public_subnet
 
 * Create in compartment : Hub_Network_Compartment
 
@@ -125,9 +124,9 @@ Name :- hub_manual_vcn_public_subnet
 <img width="1893" height="793" alt="image" src="https://github.com/user-attachments/assets/cc5e6df1-2f5a-4ea8-b621-9596e0dbbe1b" />
 
 
-1. hub private subnet
+### 2. hub private subnet
 
-Name :- hub_manual_vcn_private_subnet
+* Name :- hub_manual_vcn_private_subnet
 
 * Create in compartment : Hub_Network_Compartment
 
@@ -149,6 +148,31 @@ Name :- hub_manual_vcn_private_subnet
 
 <img width="1570" height="795" alt="image" src="https://github.com/user-attachments/assets/b33f29d2-fe27-4177-a7c8-c0cd5e258878" />
 
- 
+Both Subnet successfully created and configured. 
 
+we already assign custom route table and also assign custom security list with subnets in previous steps. 
+
+## 6.now we create a new instance with using our "hub_manual_vcn".
+
+<img width="1682" height="951" alt="image" src="https://github.com/user-attachments/assets/c74177b6-f683-49d9-87fe-7c9193bdc9cd" />
+
+## 7. Login into the putty application
+
+As we see, we login into the server successfully 
+
+<img width="818" height="511" alt="image" src="https://github.com/user-attachments/assets/c50acdff-8d23-4030-8e01-bee9e6be644f" />
+
+
+## 8. Now we check connectivity of ip using ping command
+
+```
+ping 129.213.132.138
+```
+```
+ping google.com
+```
+
+<img width="802" height="380" alt="image" src="https://github.com/user-attachments/assets/dac9fc06-c51c-42b0-b4d4-05fd1aed0783" />
+  
+<img width="853" height="581" alt="image" src="https://github.com/user-attachments/assets/35ad4471-e3ef-4dc3-ab20-fc5784a3a4b6" />
 
