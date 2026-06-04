@@ -43,13 +43,39 @@ Inside Create Internet Gateway
 
 ## Step 3. Create Custom Route Tables
 
-Here we create our custome route table for control traffice as per our term of traffic control.
+Here we create our custom route table for control traffic as per our term of traffic control.
 
  
 <img width="1360" height="532" alt="image" src="https://github.com/user-attachments/assets/ea55c318-c81a-40aa-aeec-532a3bdded04" />
 
+<img width="1897" height="902" alt="image" src="https://github.com/user-attachments/assets/dc787404-d4ad-41e2-b723-98e6ce88502b" />
+
+<img width="1575" height="698" alt="image" src="https://github.com/user-attachments/assets/3ebdb0e4-4e55-4244-872f-38bda720a3e6" />
+
+Click on new created route table and inside the route table click on route rules and click on add route rules
+
+<img width="1582" height="717" alt="image" src="https://github.com/user-attachments/assets/ac03517a-d9ac-4532-a12f-92866306b892" />
+
+Inside route Rules Add  the following rules:
+
+• Target Type: Internet Gateway
+
+• Destination CIDR: 0.0.0.0/0
+
+• Target internet gateway : hub_manual_vcn_ig
+
+<img width="1893" height="895" alt="image" src="https://github.com/user-attachments/assets/330fba34-f58c-4717-b5f8-07dee3d512a1" />
+
+<img width="1587" height="752" alt="image" src="https://github.com/user-attachments/assets/98ca0d61-0909-45a2-80c2-8f1b4a667bac" />
 
 
+## 4. Create Security List
+
+Go to Security and click on Create security list
+
+<img width="1537" height="731" alt="image" src="https://github.com/user-attachments/assets/382540b0-da48-41de-af30-4dafddcb0ddf" />
+
+<img width="1893" height="897" alt="image" src="https://github.com/user-attachments/assets/ff3f0436-8931-47ed-8b1a-6d20064ddb8b" />
 
 
 
