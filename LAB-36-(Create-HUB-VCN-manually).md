@@ -85,7 +85,8 @@ Go to Security and click on Create security list
 
 <img width="1900" height="899" alt="image" src="https://github.com/user-attachments/assets/76f87450-4e32-48d6-9934-69fd1c854a6f" />
 
-<img width="1537" height="832" alt="image" src="https://github.com/user-attachments/assets/168b6d7a-3ca5-4afe-a3fb-076b52b4c650" />
+<img width="1353" height="491" alt="image" src="https://github.com/user-attachments/assets/f50db7f8-00e8-428c-8dae-c07c79084ec8" />
+
 
 2. Now we add egress rules
 
