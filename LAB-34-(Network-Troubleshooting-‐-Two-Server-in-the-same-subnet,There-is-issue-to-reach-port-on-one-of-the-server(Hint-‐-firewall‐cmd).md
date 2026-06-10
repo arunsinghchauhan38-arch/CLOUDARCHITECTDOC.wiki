@@ -12,27 +12,37 @@
 
 * The root cause is likely related to the host-level firewall on the target Linux server (e.g., firewalld), which may be blocking access to these ports.
 
+<img width="1612" height="576" alt="image" src="https://github.com/user-attachments/assets/b6a4407c-8643-4352-839a-540df707d1d4" />
+
+
 ## Troubleshooting Steps
 
-### 1. Check IP Connectivity of Server B by ping Command
+### 1. Check IP Connectivity of Server B by ping Command from server A
 
 ```
-ping 10.0.0.81
+ping <Server-B-IP>
+```
+
+
+```
+ping 10.0.0.68
 ```
 
 Ping working properly, 
 
-<img width="580" height="313" alt="image" src="https://github.com/user-attachments/assets/9c33a5dc-f9aa-4335-bcd5-36fa614f1623" />
+<img width="818" height="518" alt="image" src="https://github.com/user-attachments/assets/bac6d515-ca68-46fe-9fea-200387c11700" />
+
 
 ### 2. Check Port Connectivity
 
 Server A 
 
 ```
-telnet 10.0.0.110 22
+telnet 10.0.0.68 80
 ```
 
-<img width="491" height="98" alt="image" src="https://github.com/user-attachments/assets/bbf9e11e-ce6f-4116-8ca8-97923e1f630e" />
+<img width="802" height="122" alt="image" src="https://github.com/user-attachments/assets/9c2d63c7-6642-40c3-9ee2-199e9b6fcb28" />
+
 
 ### 3. Now we check firewall status
 
@@ -41,7 +51,7 @@ systemctl status firewalld
 ```
 As we seen firewall enabled and active 
 
-<img width="782" height="318" alt="image" src="https://github.com/user-attachments/assets/b159da58-a25c-4e1c-9c37-23e71f4e82d2" />
+<img width="826" height="510" alt="image" src="https://github.com/user-attachments/assets/cc77ae8b-a3b1-49ef-af7c-4e57c5cd3855" />
 
 ### 4. Now we stop the firewall 
 
