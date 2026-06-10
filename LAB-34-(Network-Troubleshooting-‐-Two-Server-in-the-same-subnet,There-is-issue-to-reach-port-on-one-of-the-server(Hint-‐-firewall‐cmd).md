@@ -35,7 +35,12 @@ Ping working properly,
 
 ### 2. Check Port Connectivity
 
-Server A 
+check in Server A 
+
+
+```
+telnet <target_server_ip> <Port_Number>
+```
 
 ```
 telnet 10.0.0.68 80
@@ -49,9 +54,10 @@ telnet 10.0.0.68 80
 ```
 systemctl status firewalld
 ```
+
 As we seen firewall enabled and active 
 
-<img width="826" height="510" alt="image" src="https://github.com/user-attachments/assets/cc77ae8b-a3b1-49ef-af7c-4e57c5cd3855" />
+<img width="820" height="522" alt="image" src="https://github.com/user-attachments/assets/325b6ea4-32e5-47ca-9955-1670179e0c3b" />
 
 ### 4. Now we stop the firewall 
 
@@ -60,7 +66,7 @@ systemctl stop firewalld
 ```
 Now firewall showing inactive
 
-<img width="930" height="331" alt="image" src="https://github.com/user-attachments/assets/f13e9ac6-1c0e-4593-a689-328badc37f7f" />
+<img width="817" height="517" alt="image" src="https://github.com/user-attachments/assets/4584087f-e94a-40ee-a036-52f7b8d88873" />
 
 Note :-  when we stop the server level firewall that time its inactive till the next reboot. if we reboot it so firewall again go into active mode by default. too fix it we disable the firewall so if reboot it and that time its not active again.
 
@@ -71,7 +77,7 @@ systemctl disable firewalld
 ```
 Now server firewall disabled. if we reboot the server and open the server so firewall not active or enable it self. 
 
-<img width="752" height="190" alt="image" src="https://github.com/user-attachments/assets/358b0f0e-0986-4236-b7fd-417903a01c37" />
+<img width="817" height="518" alt="image" src="https://github.com/user-attachments/assets/531bcffb-7a9c-48a3-8cd4-f372afc1dbfd" />
 
 ###  Now we enable the Server Firewall and start the firewall.
 
@@ -83,7 +89,10 @@ systemctl start firewalld
 ```
 here we see that server firewall now start active or enabled and working properly.
 
-<img width="824" height="239" alt="image" src="https://github.com/user-attachments/assets/aa8574da-0321-4e55-92e8-55db9cf8528c" />
+<img width="837" height="328" alt="image" src="https://github.com/user-attachments/assets/ff6eedfe-3a33-49bd-b44f-8edfcaa07172" />
+
+<img width="995" height="533" alt="image" src="https://github.com/user-attachments/assets/10b2dab4-b9ae-4862-af1e-278b5cef2433" />
+
 
 ### 6. Now we check allow port list in firewall 
 
@@ -92,15 +101,14 @@ firewall-cmd --list-ports
 ```
 We see here no ports showing in list becuase firewall not allow any port here. so now we add new port into the firewall
 
-<img width="473" height="86" alt="image" src="https://github.com/user-attachments/assets/41c32686-f8c9-459e-8e79-a8d6d84e6819" />
-
+<img width="715" height="83" alt="image" src="https://github.com/user-attachments/assets/f6a4f04c-01fa-4d59-810c-65adda04c1a4" />
 
 ### 7. Add Port into the firewall 
 
 ```
 firewall-cmd --permanent --zone=public --add-port=80/tcp
 ```
-<img width="688" height="39" alt="image" src="https://github.com/user-attachments/assets/de88ffa6-282f-49fb-8136-ffddebfd90a4" />
+<img width="1033" height="57" alt="image" src="https://github.com/user-attachments/assets/ae3c2992-0888-460b-a534-e01bd39b4bc6" />
 
 Now we again check the port list 
 
@@ -109,21 +117,20 @@ firewall-cmd --list-ports
 ```
 but still here no list showing. so we restart the firewall and check.
 
-<img width="426" height="31" alt="image" src="https://github.com/user-attachments/assets/958038b4-d6a4-4c0e-8284-28a046104477" />
+<img width="704" height="76" alt="image" src="https://github.com/user-attachments/assets/23bdacbe-c80b-4387-b652-5e34c6f7b42f" />
 
 ### Restart the firewall and check the firewall port list
 
 ```
-firewall-cmd --list-ports
+systemctl restart firewalld
 ```
 ```
 firewall-cmd --list-ports
 ```
 
-Now see finaly our port added into firewall port list and showing. 
+Now see finally our port added into firewall port list and showing. 
 
-<img width="465" height="104" alt="image" src="https://github.com/user-attachments/assets/d40f8942-0c0e-4195-9ff6-82713f4d1583" />
-
+<img width="815" height="92" alt="image" src="https://github.com/user-attachments/assets/c892c09b-23c1-4a2f-b2dc-f59f689ccb2e" />
 
 
  
