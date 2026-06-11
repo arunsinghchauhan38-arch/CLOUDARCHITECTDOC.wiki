@@ -79,4 +79,83 @@ but this time also telnet not response and give a different error **connection r
 
 <img width="670" height="80" alt="image" src="https://github.com/user-attachments/assets/ca82f4b4-25ea-46d9-89f2-cc1defdd1f57" />
 
+Since the connection is refusing, it means no application is running on the server.
+
+### 6. Now in this step we check our application running or not in both port, port 22 and port 80.
+
+```
+netstat -plan | grep -i 22
+```
+
+```
+netstat -plan | grep -i 80
+```
+We seen in port 22 application running and listen actively, it means its work properly and its in up position.
+
+<img width="822" height="512" alt="image" src="https://github.com/user-attachments/assets/1fbbddc7-4772-4ae4-bf4a-55c32b12791b" />
+
+
+But when we check port 80, there are no active listen available here. its main reason is there are no application in port 80 running right now. 
+
+<img width="1118" height="320" alt="image" src="https://github.com/user-attachments/assets/e5a8dc78-6f19-4378-a087-bef62d7c0d07" />
+
+### 7. To resolve this issue now we install **HTTPD** application.
+
+```
+yum install httpd
+```
+
+<img width="1893" height="446" alt="image" src="https://github.com/user-attachments/assets/7293e901-2158-4f63-9392-8a8923bd5ac5" />
+
+<img width="1897" height="1043" alt="image" src="https://github.com/user-attachments/assets/8ddcddc9-8b29-4278-b0ee-5d3c1ddd3b3c" />
+
+<img width="1896" height="130" alt="image" src="https://github.com/user-attachments/assets/87516d0f-7de3-4bcd-8e22-8a1ba79394f6" />
+
+httpd installed successfully.
+
+### 8. Now we check the status of installed httpd
+
+```
+systemctl status httpd
+``` 
+
+as we see httpd right now is **inactive(dead)**
+
+<img width="1095" height="122" alt="image" src="https://github.com/user-attachments/assets/cb2ef79f-9a4f-4670-9e3c-260b2bbdffd3" />
+
+First we start httpd and check the status of httpd
+
+```
+systemctl start httpd
+```
+
+```
+systemctl status httpd
+``` 
+
+<img width="1152" height="457" alt="image" src="https://github.com/user-attachments/assets/3c90f7a9-1811-4af6-8cdb-692155f91b68" />
+
+after start the httpd we also enable it and check the status of httpd.
+
+```
+systemctl enable httpd
+```
+
+```
+systemctl status httpd
+``` 
+
+we see httpd now active and also enable as well. 
+
+<img width="1152" height="467" alt="image" src="https://github.com/user-attachments/assets/fc3f1a49-167e-439b-949d-6f9f815df6fa" />
+
+### 9. Now we check telnet again in sever a 
+
+```
+telnet 10.0.0.30 80
+```
+
+Our telnet working fine and connected successfully with port 80.
+
+<img width="736" height="97" alt="image" src="https://github.com/user-attachments/assets/3460eaeb-601c-4f9c-945b-f1fa59e6b685" />
 
