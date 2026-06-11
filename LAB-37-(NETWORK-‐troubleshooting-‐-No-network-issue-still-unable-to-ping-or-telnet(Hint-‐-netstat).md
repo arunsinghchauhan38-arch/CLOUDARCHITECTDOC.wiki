@@ -5,20 +5,31 @@
 
 ### 1. Login to Server A and Server B
 
-<img width="1677" height="526" alt="image" src="https://github.com/user-attachments/assets/f9daee03-8feb-49bc-8c6b-4d1cf2196a30" />
+<img width="1617" height="510" alt="image" src="https://github.com/user-attachments/assets/ea384090-73aa-4ef0-9088-37a9965fd22a" />
 
-### 2. Check Port Connectivity of sever B Port 80 in Server A.
+<img width="1651" height="521" alt="image" src="https://github.com/user-attachments/assets/351c2969-c134-4470-bb4a-34a72718c099" />
+
+### 2. Run ping command in Server A for server B Ip. to check connectivity 
+
+```
+ping 10.0.0.30
+```
+
+<img width="734" height="443" alt="image" src="https://github.com/user-attachments/assets/1f73a2ce-8c6c-4eae-a2e1-e19c319c9ad1" />
+
+
+### 3.Check Port Connectivity of sever B Port 80 in Server A.
 
 ```
 telnet <target_server_ip> <Port_Number>
 ```
 
 ```
-telnet 10.0.0.68 80
+telnet 10.0.0.30 80
 ```
-Here we see that telnet not responding and its getting error **Connection Time Out**.
+Here we see that telnet not responding
  
-<img width="813" height="217" alt="image" src="https://github.com/user-attachments/assets/f072a190-8e06-4c66-9572-cbcfbe5fef06" />
+<img width="575" height="105" alt="image" src="https://github.com/user-attachments/assets/43887e64-0f52-4699-a70d-428291a3d658" />
 
 ### 3. Now we check firewall status in Destination Server B.
 
@@ -27,7 +38,7 @@ systemctl status firewalld
 ```
 Firewall running and active 
 
-<img width="826" height="521" alt="image" src="https://github.com/user-attachments/assets/8d127189-d7db-4829-8fdc-c15a5ee37c0e" />
+<img width="825" height="516" alt="image" src="https://github.com/user-attachments/assets/5178ab0d-06f8-4481-ae28-00e33a01ddd1" />
 
 ### 4. Next, we check available port list in destination sever b
 
@@ -44,31 +55,28 @@ We Check Both Ingress and Egress Rules.
 
 We first check security list ingress rules. here we check is source ip and destination port is added in security list or not. if not so first we add the source ip and port 80 in to the security list ingress rule.
 
-<img width="1882" height="907" alt="image" src="https://github.com/user-attachments/assets/d5f219ec-4785-4a9e-a4c8-171d2a0e5eb9" />
-
 In ingress rules we added the source ip and port 80 successfully.
 
-<img width="1553" height="733" alt="image" src="https://github.com/user-attachments/assets/033f8d7d-0719-4b65-ae52-934ab87956a3" />
+<img width="1573" height="471" alt="image" src="https://github.com/user-attachments/assets/7fe6532c-24e4-4c0a-b7ff-53df30e10d95" />
 
 
 after adding ingress rules we check ip connectivity of server b in server a by ping command 
 
 ```
-ping 10.0.0.68
+ping 10.0.0.30
 ```
 Ping working here successfully 
 
-<img width="672" height="336" alt="image" src="https://github.com/user-attachments/assets/573184b0-c86e-4c81-bb40-f19589b7af65" />
+<img width="667" height="331" alt="image" src="https://github.com/user-attachments/assets/e93f6d60-973a-44b9-b6c2-854c5747d3b7" />
 
 Now in Egress rule we add destination ip and port 80 with tcp protocol.
 
-<img width="1541" height="508" alt="image" src="https://github.com/user-attachments/assets/f5cf63aa-1d8b-4b47-878d-d52fb42e39dc" />
+<img width="1552" height="498" alt="image" src="https://github.com/user-attachments/assets/ebf8601d-be34-4340-b939-9685077f88b4" />
 
 After adding egress rules in security list we can now check port connectivity in server A, by telnet.
 
 but this time also telnet not response and give a different error **connection refused**
 
-<img width="806" height="82" alt="image" src="https://github.com/user-attachments/assets/24cc1782-2445-46b0-9e32-e29b5ace7fe7" />
-
+<img width="670" height="80" alt="image" src="https://github.com/user-attachments/assets/ca82f4b4-25ea-46d9-89f2-cc1defdd1f57" />
 
 
