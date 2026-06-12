@@ -128,8 +128,59 @@ Ones we confirm all the required software/application installed in our server so
 
 ## 2.Create Custom Image in oci Consol 
 
+Navigate to Burger menu - compute - instances -  click on current instance **[bastion_source_server_a]** - click on action - More actions - Clicl on Create Custom Image
+
+<img width="1370" height="623" alt="image" src="https://github.com/user-attachments/assets/218b4c14-25f9-4ff2-9cf1-c69ef4049331" />
+
+Now give the name for custom image and click on create image
+
+<img width="1363" height="546" alt="image" src="https://github.com/user-attachments/assets/8d49af98-2805-472e-8ea4-ef57fc465590" />
 
 
+<img width="1370" height="558" alt="image" src="https://github.com/user-attachments/assets/4e81e84d-fe48-492c-b689-6a1f413c360f" />
+
+We can see our created image in Custom Image option 
+
+<img width="1370" height="514" alt="image" src="https://github.com/user-attachments/assets/fe34f790-fc0d-41cc-ba28-597d0f5a0b81" />
+
+Custom image created succesfully. Now its ready for instance creation. 
+
+## 3. Create Instance using custom image
+
+<img width="1310" height="478" alt="image" src="https://github.com/user-attachments/assets/16015053-9f6d-4f83-864f-2295bedf57e1" />
+
+<img width="1356" height="550" alt="image" src="https://github.com/user-attachments/assets/b263f4f9-0a38-40a0-acd2-f3d6078b0d2d" />
+
+In Image and shape click on change image option and select Myimages
+
+<img width="1353" height="484" alt="image" src="https://github.com/user-attachments/assets/62ee1c31-988f-424d-ae30-aa3c1b4c5859" />
+
+<img width="1086" height="490" alt="image" src="https://github.com/user-attachments/assets/e222cd5f-b6eb-4bdb-bc1c-cf1e3890e52f" />
+
+Now select the custom image and click on select image
+
+<img width="1070" height="557" alt="image" src="https://github.com/user-attachments/assets/95c97671-cf61-4631-b129-e542bf8d2346" />
+
+<img width="1351" height="524" alt="image" src="https://github.com/user-attachments/assets/996a214f-5fe1-4ef1-a8a3-0457ccad68dd" />
+
+After select custom image do all process as per process and create the instance.
+
+<img width="1159" height="420" alt="image" src="https://github.com/user-attachments/assets/971a368b-3b5a-4900-987e-74a9b0826ef5" />
+
+<img width="1163" height="212" alt="image" src="https://github.com/user-attachments/assets/b7ae71d0-60f1-4f9b-af09-e9b44bfa3e79" />
+
+New Instance Successfully created with custom image. 
+
+Now we Login into the new server using putty application and check the installed application/software list
+
+```
+yum list installed curl telnet httpd unzip firewalld
+```
+
+Here we see that all required applicaiton/software already available here and we do not need to install it manually. 
+
+
+<img width="1360" height="337" alt="image" src="https://github.com/user-attachments/assets/7714cf00-e00c-4c30-958a-122d6844655b" />
 
 
 
