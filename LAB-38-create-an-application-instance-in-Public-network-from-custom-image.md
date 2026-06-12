@@ -101,6 +101,33 @@ systemctl status firewalld
 <img width="641" height="234" alt="image" src="https://github.com/user-attachments/assets/aa119af5-3591-4b91-b10a-79f6e40de291" />
 
 
+Before Start Create Custom image we will check the installed application/software list 
+
+```
+yum list installed
+```
+
+
+by use this command we will get all installed software/application list running in our server. 
+
+<img width="812" height="612" alt="image" src="https://github.com/user-attachments/assets/af1d0cd6-a38c-4404-8bae-cc59e085501c" />
+
+<img width="1339" height="726" alt="image" src="https://github.com/user-attachments/assets/bb868245-d942-4d1f-a349-bb7b76d11ae4" />
+
+if we want to check specific software/application so we will use its unic name in command and get the result. 
+
+
+```
+yum list installed curl telnet httpd unzip firewalld
+```
+
+<img width="1347" height="144" alt="image" src="https://github.com/user-attachments/assets/efcaf862-0b5c-47b5-aedb-03896eb51c2e" />
+
+Ones we confirm all the required software/application installed in our server so we will process for the next step. 
+
+
+## 2.Create Custom Image in oci Consol 
+
 
 
 
