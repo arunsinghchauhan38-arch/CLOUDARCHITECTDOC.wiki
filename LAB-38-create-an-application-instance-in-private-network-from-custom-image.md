@@ -1,1 +1,0 @@
-# create an application instance in private network from custom image
