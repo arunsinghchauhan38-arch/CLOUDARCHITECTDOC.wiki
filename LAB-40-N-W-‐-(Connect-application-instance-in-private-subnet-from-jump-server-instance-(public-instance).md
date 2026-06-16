@@ -1,0 +1,1 @@
+# N/W - connect application instance in private subnet from jump server instance(public instance)
