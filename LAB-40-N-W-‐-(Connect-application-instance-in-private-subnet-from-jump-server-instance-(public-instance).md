@@ -26,4 +26,11 @@ Application instance Created Successfully.
  
 <img width="1612" height="492" alt="image" src="https://github.com/user-attachments/assets/4ba6502c-f019-4036-aef4-c42d951b1034" />
 
-### 2.  
+### 2. Console Level Setup for Connect
+
+first we check the security list and configure the Public subnet and Pvt Subnet Security Rules for connectivity 
+
+<img width="1912" height="632" alt="image" src="https://github.com/user-attachments/assets/42b9216a-80c6-4aba-8f19-61f8201ec930" />
+
+
+
