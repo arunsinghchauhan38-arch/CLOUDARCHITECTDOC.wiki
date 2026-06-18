@@ -187,4 +187,16 @@ Important Note :-  When we paste the key into the vi editor that time remove all
 
 we save the key and exit from the vi editor.
 
+ Now Check key and its permission 
+
+```
+ls - lrth
+```
+
+<img width="474" height="65" alt="image" src="https://github.com/user-attachments/assets/30f618cb-0ae0-4887-931a-85cd0681787e" />
+
+
+
+
+
 
