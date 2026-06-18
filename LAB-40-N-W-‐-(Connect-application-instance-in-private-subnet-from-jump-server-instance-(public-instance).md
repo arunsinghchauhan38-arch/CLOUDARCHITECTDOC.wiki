@@ -195,8 +195,38 @@ ls - lrth
 
 <img width="474" height="65" alt="image" src="https://github.com/user-attachments/assets/30f618cb-0ae0-4887-931a-85cd0681787e" />
 
+Now we have to change the permission of the Private key and give permission only to the owner
 
+```
+chmod 600 privkey.pem
+```
 
+```
+ls - lrth
+```
 
+<img width="506" height="107" alt="image" src="https://github.com/user-attachments/assets/eda8956f-7aac-406c-83f7-0883870f39dd" />
 
+Here we check the our present working directory 
+
+```
+pwd
+```
+<img width="278" height="53" alt="image" src="https://github.com/user-attachments/assets/53f00b7c-e444-408d-ad20-7e283ceb555f" />
+
+### 6. Login in Private Subnet
+
+```
+ssh -i /root/keys/privkey.pem opc@10.0.0.192
+```
+
+Type Yes
+
+Now we successfully login into the Applicaiton server by pvt subnet
+
+<img width="627" height="19" alt="image" src="https://github.com/user-attachments/assets/b8c5c45e-22c8-4d60-b05c-3293dde05996" />
+
+<img width="645" height="76" alt="image" src="https://github.com/user-attachments/assets/cf8ac8a7-c030-480f-9c74-a6f7bcf31b45" />
+
+<img width="356" height="50" alt="image" src="https://github.com/user-attachments/assets/521f3c52-333c-47eb-8292-64e2689f95b0" />
 
