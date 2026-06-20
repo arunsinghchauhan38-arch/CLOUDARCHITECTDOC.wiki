@@ -1,6 +1,6 @@
 # N/W - connect application instance in private subnet from jump server instance(public instance)
 
-## Steps we Follow to connect app instance with jump server 
+## Steps to connect app instance with jump server 
 
 ### 1. Create Application Instance in private Subnet
 
