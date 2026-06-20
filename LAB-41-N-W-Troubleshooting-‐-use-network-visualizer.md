@@ -47,8 +47,7 @@ When we Click on the network diagram so we will able to see details of the parti
 
 <img width="1315" height="532" alt="image" src="https://github.com/user-attachments/assets/664be49c-71e2-4189-bb27-70d9c3200c4e" />
 
-
-When we Check in Hub_Compute_and_storage_compartment here we get an error due to in this compartment 
+When we Check in other compartment named Hub_Compute_and_storage_compartment here we get an error due to in this compartment no network configuration done. So its not show us any details.   
 
 <img width="1317" height="525" alt="image" src="https://github.com/user-attachments/assets/48b2540e-1dc2-45a0-9d1d-64d7e27de29c" />
 
