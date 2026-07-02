@@ -98,7 +98,7 @@ next we will also copy the priv.pem private key and  provider.tf file from dev f
 
 <img width="1827" height="392" alt="image" src="https://github.com/user-attachments/assets/fbae6997-25f9-439f-9073-77e0dabce194" />
 
-Now in dev folder in instance.tf file we give the name of our parameter a name - env
+Now in dev folder in instance.tf file we give the name of our variable - env
 
 ```
 env_display_name = "teraform_server"
@@ -107,6 +107,72 @@ env_ocpus = "1"
 ```
 Here **env_display name** is variable and **"teraform_server"** is variable value.
 
-“Next, copy the env_display_name variable from the instance.tf file and paste it into the main.tf file under the display_name section, replacing the hardcoded value. This ensures that the display name is dynamically referenced from instance.tf instead of being fixed as a static value.”
+<img width="1152" height="287" alt="image" src="https://github.com/user-attachments/assets/5256c81b-2276-4b85-9e4b-b96f8c0ddc0f" />
+
+“Next, copy the env_display_name variable from the instance.tf file and paste it into the main.tf file resource block under the display_name section, replacing the hardcoded value. This ensures that the display name is dynamically referenced from instance.tf instead of being fixed as a static value.”
+
+when we paste the variable file in to the resource block that time we use var. in the start of the variable name.  This Var. full form is Variable and in shortform we use as var. .
+
+<img width="1400" height="102" alt="image" src="https://github.com/user-attachments/assets/6e1eae16-7954-4a3c-945c-9fed73270000" />
+
+<img width="1397" height="132" alt="image" src="https://github.com/user-attachments/assets/055bd372-cb31-468c-beaf-709f7bd5e46e" />
+
+**Whenever we pass variable in terraform that time we need to declare variable and after that define it. so we first create a new file name variable.tf**
+
+<img width="457" height="162" alt="image" src="https://github.com/user-attachments/assets/3d009a38-9c13-48b8-89fa-c1eb24625c2f" />
+
+<img width="971" height="167" alt="image" src="https://github.com/user-attachments/assets/5acf2eca-4669-4e42-8be8-88a432b3df19" />
+
+In the variable.tf file we declare that what is this variable and what is the type of this variable.
+
+In this file declare variable and its type by given proper type of variable. 
+
+Here anything comes with double inverted commas (" ") is string and any thing comes without any inverted commas is number.
+
+<img width="1851" height="442" alt="image" src="https://github.com/user-attachments/assets/af4812e6-fbfb-4db3-a339-a96587ba3570" />
+ 
+Now our file ready to create instance by using this module or template. 
+
+but we see in the instance.tf file red lines showing under the our variables. it mean its a error so first we need to clear it. 
+
+<img width="1695" height="461" alt="image" src="https://github.com/user-attachments/assets/46254302-9e7d-48ef-bcc4-8ff526ddf733" />
+
+Error comes due to we are not provide any path to the template file to perform and take parameter from the dev.
+
+Now we first give the path for it. To know the location of the our template we use command **pwd**.
+
+```
+pwd
+```
+and we know our template location 
+
+```
+/home/arunsinghc/instance_module
+```
+
+<img width="997" height="127" alt="image" src="https://github.com/user-attachments/assets/0952b7dc-b1d2-487b-8d3f-047eb2fd6b0e" />
+    
+after knowing our template location we will give this into the instance.tf file with keyword **source**.
+
+In source we define where is the template 
+
+```
+source = "/home/arunsinghc/instance_module"
+```
+
+<img width="1027" height="366" alt="image" src="https://github.com/user-attachments/assets/d2988add-2595-4095-a7c5-3adb7caac8fb" />
+
+but our error now not clear, As we know in terraform, terraform read or understand anything starting with curly brackets  **{**  and ending with **}** curly brackets. so we add the curly brackets.
+
+<img width="1382" height="382" alt="image" src="https://github.com/user-attachments/assets/c202c220-3ed1-4f71-9d65-37e7fb12b6bb" />
+
+We added curly bracket but our error still showing. To solve this error we add 
+
+Whenever we pass something from resource block we called it is as a module and we must give the name to this module.
+
+We add module and give name dev_instance and we see that our all error clear and our module ready to create instance. 
+
+<img width="1512" height="467" alt="image" src="https://github.com/user-attachments/assets/56aaf08d-0f15-475f-8262-3c6e6e091a8f" />
+
 
 
