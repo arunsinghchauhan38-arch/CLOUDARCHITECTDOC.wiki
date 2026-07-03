@@ -194,8 +194,43 @@ Now we update both test,uat and prod instance as per our requirement.
 
 Now we are ready to create our instance by our module.
 
- 
+We Create our Dev, Prod, test and uat instance by using our module template 
 
+Commands
+
+```
+terraform init
+``` 
+
+```
+terraform plan
+``` 
+
+```
+terraform apply
+``` 
+
+
+
+As we seen we are successfully created our instance using terraform module approach
+
+<img width="1901" height="771" alt="image" src="https://github.com/user-attachments/assets/c9943286-1f49-4d6d-b257-147779695fbd" />
+
+Now we Destroy our instance 
+
+For Destroy
+
+```
+terraform destroy
+``` 
+
+Our instances start to terminating 
+
+<img width="1882" height="583" alt="image" src="https://github.com/user-attachments/assets/de6909f8-baf5-4a0e-9154-6217474cd9c6" />
+
+Now our instances successfully terminated 
+
+<img width="1901" height="585" alt="image" src="https://github.com/user-attachments/assets/1eb19298-5664-45a2-81c7-cc0053e63762" />
 
 
 
