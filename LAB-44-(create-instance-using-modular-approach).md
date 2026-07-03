@@ -94,9 +94,9 @@ We generally add here
 
 next we will also copy the priv.pem private key and  provider.tf file from dev folder and paste into the instance_module folder. because provider is the one file which in bound to keep it in to every folder which we create. 
 
-<img width="1837" height="502" alt="image" src="https://github.com/user-attachments/assets/2a483370-8d1d-49bb-b853-aac78005f93b" />
+<img width="1179" height="348" alt="image" src="https://github.com/user-attachments/assets/ead09d73-9bcf-409e-ad84-21d86c0c5928" />
 
-<img width="1827" height="392" alt="image" src="https://github.com/user-attachments/assets/fbae6997-25f9-439f-9073-77e0dabce194" />
+<img width="1291" height="444" alt="image" src="https://github.com/user-attachments/assets/797e7476-6cf3-4b5c-99ae-ecb053cf8e78" />
 
 Now in dev folder in instance.tf file we give the name of our variable - env
 
@@ -172,7 +172,30 @@ Whenever we pass something from resource block we called it is as a module and w
 
 We add module and give name dev_instance and we see that our all error clear and our module ready to create instance. 
 
-<img width="1512" height="467" alt="image" src="https://github.com/user-attachments/assets/56aaf08d-0f15-475f-8262-3c6e6e091a8f" />
+<img width="1316" height="299" alt="image" src="https://github.com/user-attachments/assets/f007d01b-07bc-4524-84fe-3570e471e1ea" />
+
+## Step 4. Create test,uat and prod Folder and copy paste the provide.tf and instance.tf file in to each folder
+
+<img width="772" height="378" alt="image" src="https://github.com/user-attachments/assets/aaf58f76-83d5-43dc-914c-50910be9ca15" />
+
+Now we update both test,uat and prod instance as per our requirement. 
+
+### Prod 
+
+<img width="1020" height="184" alt="image" src="https://github.com/user-attachments/assets/010db60b-3e24-4c82-976b-22ec21ec6ebd" />
+
+### test
+
+<img width="1028" height="194" alt="image" src="https://github.com/user-attachments/assets/a0e4e884-8eee-4094-b7c0-d135ac93bce7" />
+
+### uat
+
+<img width="1023" height="184" alt="image" src="https://github.com/user-attachments/assets/0875349c-25b8-4af8-999a-be567a8713c7" />
+
+Now we are ready to create our instance by our module.
+
+ 
+
 
 
 
