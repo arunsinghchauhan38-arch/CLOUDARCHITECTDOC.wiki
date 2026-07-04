@@ -152,6 +152,34 @@ terraform destroy -target=module.parent_compartment.oci_identity_compartment.com
 
 Here we use same method to create child compartment.
 
+Module configuration for compute and storage compartment
+
+```
+module "mantra_compute_and_storage_compartment" {
+
+source = "/home/arunsinghc/compartment_template"
+## mantra ocid will given as parent compartment ocid
+parent_compartment_ocid = "ocid1.compartment.oc1..aaaaaaaa4hideke6wljorp4annfsgcv2flrcueptqppo5ymg7wf6mlqoulja"
+compartment_name        = "mantra_compute_and_storage"
+compartment_description = "this compartment use for mantra application"
+enable_delete           = true
+}
+```
+
+Module configuration for network compartment
+
+```
+module "mantra_network" {
+
+source = "/home/arunsinghc/compartment_template"
+## mantra ocid will given as parent compartment ocid
+parent_compartment_ocid = "ocid1.compartment.oc1..aaaaaaaa4hideke6wljorp4annfsgcv2flrcueptqppo5ymg7wf6mlqoulja"
+compartment_name        = "mantra_network"
+compartment_description = "this compartment use for mantra application"
+enable_delete           = true
+}
+```
+
 <img width="363" height="336" alt="image" src="https://github.com/user-attachments/assets/1daa8cda-9faa-4c67-9e24-e26189828ffb" />
 
 
