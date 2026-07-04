@@ -150,6 +150,7 @@ terraform destroy -target=module.parent_compartment.oci_identity_compartment.com
 
 ## Step 15. Creating Child Compartment by same terraform approach
 
+Here we use same method to create child compartment.
 
 <img width="363" height="336" alt="image" src="https://github.com/user-attachments/assets/1daa8cda-9faa-4c67-9e24-e26189828ffb" />
 
