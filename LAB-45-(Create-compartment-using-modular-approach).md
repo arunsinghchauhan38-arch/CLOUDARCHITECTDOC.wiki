@@ -62,7 +62,122 @@ resource "oci_identity_compartment" "compartment" {
 
 <img width="918" height="219" alt="image" src="https://github.com/user-attachments/assets/ea0f1663-c2f9-4b00-bd2b-4ccdcf4d64b8" />
 
+## Step 6. Create New folder - Compartment 
+
+<img width="277" height="357" alt="image" src="https://github.com/user-attachments/assets/feee5e05-50a3-4ed1-9b9f-de4cc03ef3cf" />
+
+## Step 7. Create provider.tf file inside compartment folder
 
 
+<img width="260" height="291" alt="image" src="https://github.com/user-attachments/assets/195ecc8f-0739-4bbd-8ae4-8e20512efa9d" />
+
+<img width="917" height="229" alt="image" src="https://github.com/user-attachments/assets/e6ba52c7-e9ad-4b44-a43d-ea5385c0b11b" />
+
+## Step 8. Create file mantra.tf inside the compartment folder
+
+Configure a module block that references the reusable Terraform module located in the `compartment_template` folder. Provide all required input values for the module.
+
+The module configuration must include the following parameters:
+
+* The module source path that references the reusable Terraform module.
+* The Parent Compartment OCID where the new compartment will be created.
+* The compartment name.
+* The compartment description.
+* The **enable delete** option, which specifies whether the compartment can be deleted.
+
+## Step 9. Initialize the Terraform
+
+```
+terraform init
+```
+
+<img width="516" height="439" alt="image" src="https://github.com/user-attachments/assets/d477d499-0788-4ce1-b478-e615206ec5e4" />
+
+<img width="1032" height="237" alt="image" src="https://github.com/user-attachments/assets/f6f6c732-fd7d-4f39-b1af-3777fbe1436a" />
+
+## Step 10. Review the Execution Plan
+
+```
+terraform plan
+```
+
+<img width="1050" height="314" alt="image" src="https://github.com/user-attachments/assets/a2a06ff6-1a5a-40b5-ac8a-8e632ebf2ebe" />
+
+<img width="1044" height="391" alt="image" src="https://github.com/user-attachments/assets/88370a71-3493-4a82-887e-d74802d32104" />
+
+## Step 11. Create mantra compartment
+
+```
+terraform apply
+```
+When prompted, type:
+
+```
+yes
+```
+
+<img width="1056" height="327" alt="image" src="https://github.com/user-attachments/assets/86a33601-0d0e-4be6-9891-762a9e5d49bb" />
+
+<img width="1055" height="271" alt="image" src="https://github.com/user-attachments/assets/ff2754ff-4ea2-410d-906f-b3b0fc321d54" />
+
+## Step 12. Verify the mantra Compartment
+
+Now navigate to the oracle console and verifiy in the comparment section, our mantra comparment successfully created with terraform moduler approach.
+
+<img width="1305" height="509" alt="image" src="https://github.com/user-attachments/assets/a660292f-390b-4154-9cfe-78f3decf366f" />
+
+<img width="1304" height="503" alt="image" src="https://github.com/user-attachments/assets/23ca3a2c-4b6a-4c6a-92ba-6023f9efc82e" />
+
+## Step 13. View the Terraform State
+
+```
+terraform state list
+```
+<img width="1036" height="63" alt="image" src="https://github.com/user-attachments/assets/610ff474-fe49-4e4f-a973-82f152175e6e" />
+
+## Step 14. Destroy the mantra compartment
+
+
+```
+terraform destroy -target=<resource_address>
+```
+
+```
+terraform destroy -target=module.parent_compartment.oci_identity_compartment.compartment
+```
+
+<img width="1201" height="558" alt="image" src="https://github.com/user-attachments/assets/bd45edd9-a62b-4044-b793-c7a252e3c7d9" />
+
+## Step 15. Creating Child Compartment by same terraform approach
+
+
+<img width="363" height="336" alt="image" src="https://github.com/user-attachments/assets/1daa8cda-9faa-4c67-9e24-e26189828ffb" />
+
+
+<img width="824" height="280" alt="image" src="https://github.com/user-attachments/assets/fc46e4e3-de1b-47af-8aa8-09beb42ac376" />
+
+<img width="910" height="323" alt="image" src="https://github.com/user-attachments/assets/27dd5f8a-54e1-4d56-b9c7-abd135aab6a0" />
+
+After Configure all details we will process for comparment creation by ussing command 
+
+```
+terraform init
+```
+
+```
+terraform plan
+```
+
+```
+terraform apply
+```
+
+When prompted, type:
+
+```
+yes
+```
+
+<img width="1174" height="565" alt="image" src="https://github.com/user-attachments/assets/8f4f1776-0d1c-45d5-879f-2ea048b6465d" />
 
 
