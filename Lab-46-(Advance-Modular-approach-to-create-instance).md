@@ -1,8 +1,131 @@
 # Advance Modular approach to create instance
 
-## Steps to create instance using advance modular approach
+## Stage 1. Create Instance Module (Template)
 
-### Step 1. Create "terraform.tfvars" File Under the "dev" Folder
+### Step 1. Create the instance module folder (template folder)
+
+1. Create a new folder to store the Terraform configuration files.
+
+2. Inside the folder, create the required Terraform files that will be used to provision an OCI Instance.
+
+<img width="646" height="311" alt="image" src="https://github.com/user-attachments/assets/2892f143-980f-4394-871b-0546b9c2843b" />
+ 
+### Step 2 – Create the provider.tf File inside the instance_module folder
+
+Configure the OCI Terraform Provider
+
+The OCI Terraform provider is configured by specifying the authentication credentials and the target region that Terraform uses to connect to Oracle Cloud Infrastructure (OCI).
+
+The following parameters are required:
+
+* **Tenancy OCID** – The unique identifier of your OCI tenancy.
+
+* **User OCID** – The unique identifier of the OCI user associated with the API key.
+
+* **Fingerprint** – The fingerprint of the API signing key uploaded to OCI.
+
+* **Private Key Path** – The local file path to the private key used for API authentication.
+
+* **Region** – The OCI region where Terraform will create and manage resources.
+
+<img width="215" height="132" alt="image" src="https://github.com/user-attachments/assets/83050e93-3561-4eca-916c-b4fc710da79f" />
+
+<img width="920" height="210" alt="image" src="https://github.com/user-attachments/assets/fe7a7252-30d2-4b64-b31e-197e71ce942e" />
+
+
+### Step 3. Add the priv.pem File inside instance_module folder
+
+Private Key File
+
+The private key file stores the OCI API private key used by the Terraform provider for secure authentication with Oracle Cloud Infrastructure (OCI). During Terraform operations, this private key is used along with the API key fingerprint to verify the user's identity and authorize access to OCI resources.
+
+The path to this private key is specified in the provider configuration using the private_key_path parameter.
+
+<img width="205" height="134" alt="image" src="https://github.com/user-attachments/assets/e0fed909-7655-49f5-8bdc-44c93730d66a" />
+
+<img width="637" height="393" alt="image" src="https://github.com/user-attachments/assets/f056609b-04cf-47ac-a28c-0fb84b0a05cd" />
+
+### Step 4 – Create the variable.tf File inside the instance_module folder
+
+The variables.tf file declares the input variables used throughout the Terraform configuration, making the code reusable, flexible, and easy to configure for different environments.
+
+It includes:
+
+* Definitions of all required input variables.
+
+* The data type for each variable (such as string, number, or bool).
+
+* Descriptions that explain the purpose of each variable.
+
+These variables are referenced in the main.tf file, allowing the configuration to accept different values without modifying the core Terraform code. This approach improves reusability, maintainability, and consistency across multiple deployments.
+
+
+<img width="197" height="137" alt="image" src="https://github.com/user-attachments/assets/14aad46a-451c-43ea-971a-7d08185d38bb" />
+
+<img width="592" height="351" alt="image" src="https://github.com/user-attachments/assets/5c03eb00-5c22-449e-a659-0f116f414e75" />
+
+
+### Step 5. Create the main.tf File inside the instance_module folder
+
+The main.tf file contains the main Terraform configuration used to define and provision Oracle Cloud Infrastructure (OCI) resources.
+
+In this file, the OCI Compute Instance resource is configured along with its associated settings, such as:
+
+* Availability Domain
+* Compartment ID
+* Shape and Compute Configuration (OCPUs and Memory)
+* Source Image
+* Virtual Cloud Network (VCN) and Subnet
+* SSH Public Key
+* Display Name
+* Metadata and other instance-specific settings
+
+The main.tf file references the input variables defined in variables.tf, making the configuration reusable and allowing different values to be supplied for different environments without modifying the core Terraform code.
+
+<img width="218" height="136" alt="image" src="https://github.com/user-attachments/assets/eecc8a8c-b904-4f53-b368-b45137939564" />
+
+<img width="926" height="411" alt="image" src="https://github.com/user-attachments/assets/a222cbe1-8ea9-445e-b397-945f8b2f602f" />
+
+## Stage 2. Create Instance Code Folder
+
+<img width="269" height="209" alt="image" src="https://github.com/user-attachments/assets/f9a6b1c5-c3c1-42f3-95af-5ee728df022e" />
+
+### Step 1. Create the Dev envirenment Folder
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Step 1. Create "terraform.tfvars" File Under the "dev" Folder
 
 The terraform.tfvars file is created under the environments/dev folder to provide values for the input variables defined in variables.tf.
 
