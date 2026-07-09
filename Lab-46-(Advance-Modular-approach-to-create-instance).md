@@ -4,9 +4,9 @@
 
 ### Step 1. Create the instance module folder (template folder)
 
-1. Create a new folder to store the Terraform configuration files.
+* Create a new folder to store the Terraform configuration files.
 
-2. Inside the folder, create the required Terraform files that will be used to provision an OCI Instance.
+* Inside the folder, create the required Terraform files that will be used to provision an OCI Instance.
 
 <img width="646" height="311" alt="image" src="https://github.com/user-attachments/assets/2892f143-980f-4394-871b-0546b9c2843b" />
  
@@ -90,42 +90,26 @@ The main.tf file references the input variables defined in variables.tf, making 
 
 <img width="269" height="209" alt="image" src="https://github.com/user-attachments/assets/f9a6b1c5-c3c1-42f3-95af-5ee728df022e" />
 
-### Step 1. Create the Dev envirenment Folder
+### Step 1. Create the Dev environment Folder
+
+we create this folder for contains Terraform configuration for the Dev environment.
+
+<img width="321" height="71" alt="image" src="https://github.com/user-attachments/assets/f918f734-993c-4ab1-8e80-63429a8f543b" />
+
+### Step 2. Create the provider.tf file inside the dev folder
+
+<img width="312" height="106" alt="image" src="https://github.com/user-attachments/assets/532498ef-e6b0-4bbd-abf6-a4a31c8f2944" />
+
+<img width="1091" height="282" alt="image" src="https://github.com/user-attachments/assets/9aa13230-543d-4246-b111-fd6949c148ce" />
 
 
+### Step 3. Create the instance.tf file inside dev folder
 
+<img width="321" height="54" alt="image" src="https://github.com/user-attachments/assets/58955f88-b662-4df9-b498-b03c5635b5f6" />
 
+<img width="787" height="216" alt="image" src="https://github.com/user-attachments/assets/9a2b0714-8cdf-4a4a-9fd7-3613b57c674d" />
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Step 1. Create "terraform.tfvars" File Under the "dev" Folder
+### Step 4. Create "terraform.tfvars" File Under the "dev" Folder
 
 The terraform.tfvars file is created under the environments/dev folder to provide values for the input variables defined in variables.tf.
 
@@ -149,7 +133,7 @@ dev_ocpus = "1"
 
 <img width="1291" height="312" alt="image" src="https://github.com/user-attachments/assets/ba69edde-71aa-48b8-87cb-0a7a66f7be91" />
 
-now we call those variable in dev folder instance.tf file by "var."
+### Step 5. now we call those variable in dev folder instance.tf file by "var."
 
 ```
 env_display_name  = var.dev_display_name
@@ -159,9 +143,9 @@ env_ocpus         = var.dev_ocpus
 
 <img width="1312" height="165" alt="image" src="https://github.com/user-attachments/assets/3ec88b3a-37b6-4389-9034-fe2864415a51" />
 
-Next we define the and declare those variable in new file variable.tf. 
+Next we define  and declare those variable in new file variable.tf. 
 
-### Step 2. Create variable.tf file inside dev folder 
+### Step 6. Create variable.tf file inside dev folder 
 
 In variable.tf file we declare and define the instance.tf file variable
 
@@ -184,11 +168,17 @@ variable "dev_ocpus" {
 
 <img width="1080" height="357" alt="image" src="https://github.com/user-attachments/assets/eab8480e-c74e-43c0-bada-89926836e87c" />
   
-Note :-  In terraform.tfvars file we don't need to give path for the source. tf.vars file very advance file it will search its source automatcally from the envirnement. if we try to create a instance by available codes. so we will create instance smoothly without getting any error. beucase our code structured well and working fine. 
+**Note:**
 
-if we try create another instance within same envirenment and try to intiate and plan it so it will shows us a duplicasy error. becuase given parameter already registered in there memory. so solve this issue we will process for next step. 
+In the terraform.tfvars file, you don’t need to specify the source path. This file is advanced enough to automatically detect the source from the environment.
 
-### Step 3. Create new variable inside variable.tf file inst_var and give its type as map.
+If we create an instance using the available code, it will work smoothly without errors because the code is well‑structured and validated.
+
+However, if we try to create another instance within the same environment and run terraform init and terraform plan, it will show a duplicate error. This happens because the parameters are already registered in memory.
+
+To resolve this issue, we will move forward with the next step in the process.
+
+### Step 7. Create new variable inside variable.tf file inst_var and give its type as map.
 
 A **Map** is a variable that stores multiple values together in a single variable. Each value is associated with a **unique key**, which is used to identify and access that value.
 
@@ -204,15 +194,25 @@ variable "inst_var" {
   )
 }
 ```
-Here we add new variable and give name inst_var and select its type map and also give map it unique type object.
+**Step:**
 
-we add data side the map variable and remove all other variable data from the file. 
+Add a new variable named inst_var in the variable.tf file.
+
+Set its type to map(object) so that each entry in the map is a unique object.
+
+Insert the required data inside this map variable.
+
+Remove all other variable definitions from the file, keeping only this new map variable.
 
 <img width="432" height="233" alt="image" src="https://github.com/user-attachments/assets/a97b44bf-3ab6-401a-a27d-95c43d86890b" />
 
-### Step 4. Define the map variable inside terraform.tfvars file 
+### Step 8. Define the map variable in terraform.tfvars 
 
-Here we also define our instance by give name instance1 and instance2
+In the terraform.tfvars file, define the inst_var map variable.
+
+Inside this map, create entries for our instances ( instance1, instance2).
+
+Each entry include parameters like display name, memory, and OCPUs, customized as per our environment needs.
 
 ```
 inst_var = {
@@ -229,18 +229,17 @@ instance2 = {
   }
 }
 ```
-
-We customize both instance parameter as per our requirement. 
-
+ 
 <img width="807" height="279" alt="image" src="https://github.com/user-attachments/assets/e2f7ce8a-df47-423f-aeb4-aeb9066d40c2" />
 
-### 5. Add "for_each" block inside instance.tf file 
 
-We add "for_each" block inside the instance.tf file becuase we will run instance sequentially  in loop formate. 
+### Step 9. Add for_each block in instance.tf
 
-for_each          = var.inst_var    #Reads each instance configuration from the terraform.tfvars file 
-                                     		#and creates a compute instance for each entry
+Insert a for_each block inside the instance.tf file.
 
+This allows Terraform to loop through the inst_var map defined in terraform.tfvars and create multiple instances sequentially.
+
+Each entry (like instance1, instance2) will be read from the map and a compute instance will be created for it.
 
 
 ```
@@ -252,8 +251,97 @@ env_memory_in_gbs = each.value.dev_memory_in_gbs
 env_ocpus = each.value.dev_ocpus   
 }
 ```
+<img width="1367" height="227" alt="image" src="https://github.com/user-attachments/assets/0fd33390-25ad-4c76-9123-f9fd45b8abbc" />
 
-### 6. Remove provider.tf file from the instance.tf file before use init command 
+
+
+
+### Step 10. Remove provider.tf file from the instance_module folder before use init command
+
+* Before running the terraform init command, delete the provider.tf file from the instance_module folder.
+
+* This step ensures that the provider configuration is not duplicated inside the module.
+
+* The provider should only be defined once at the root level of your Terraform project (not inside individual modules).
+
+* By removing it, you avoid conflicts and initialization errors when Terraform sets up the environment.
+
+ 
+<img width="1721" height="516" alt="image" src="https://github.com/user-attachments/assets/fb87d37c-78dd-41d9-aa8f-c9d6dc9ab49f" />
+
+### Step 11. Initialize the Terraform Working Directory
+
+```
+terraform init
+```
+
+<img width="1457" height="407" alt="image" src="https://github.com/user-attachments/assets/d65f4bb7-a5bb-4d1c-88c3-1a6961a9bdf9" />
+
+### Step 12.Review the Execution Plan
+
+```
+terraform plan
+```
+
+<img width="1490" height="651" alt="image" src="https://github.com/user-attachments/assets/a02e67a3-d967-4c88-ad73-749c3dfea69f" />
+
+<img width="1468" height="691" alt="image" src="https://github.com/user-attachments/assets/2dfe3889-2cea-42f1-8514-8b31236a1dc1" />
+
+### Step 13. Provision the Instance
+
+```
+terraform apply
+```
+
+When prompted, type:
+
+```
+yes
+```
+
+<img width="1485" height="442" alt="image" src="https://github.com/user-attachments/assets/9902f8c1-cfd9-4f38-89ce-5b7a3d02c7a0" />
+
+### Step 14. Verify the Compute Instance in OCI Console
+
+After the terraform apply command completes successfully, sign in to the OCI Console.
+
+Navigate to:
+Menu → Compute → Instances
+
+Check that the new Compute Instance has been created.
+
+Verify the configuration details match what you defined in your terraform.tfvars file:
+
+Display Name (e.g., dev_instance, dev2_instance)
+
+Shape (VM type)
+
+OCPUs
+
+Memory (GBs)
+
+
+<img width="1621" height="582" alt="image" src="https://github.com/user-attachments/assets/fc97a56e-b183-482a-bad2-162900bb4a72" />
+
+
+### Step 15.  Destroy the Compute Instance
+
+```
+terraform destroy
+```
+
+When prompt type: 
+
+```
+yes
+```
+
+<img width="1613" height="576" alt="image" src="https://github.com/user-attachments/assets/53f8347c-a4c6-4fba-8b82-3f735c7d1922" />
+
+<img width="1502" height="723" alt="image" src="https://github.com/user-attachments/assets/3b7848e4-752d-4132-b7a6-1b558d62282e" />
+
+<img width="1621" height="582" alt="image" src="https://github.com/user-attachments/assets/9d5ecfbb-4bff-4022-8067-6055238b86bf" />
+
 
 
 
