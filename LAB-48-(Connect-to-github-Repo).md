@@ -28,16 +28,61 @@ here we clone our remote repo into the local folder
 
 <img width="1117" height="145" alt="image" src="https://github.com/user-attachments/assets/2798302e-6832-48c8-9e59-4925b427005e" />
 
-### Step 3. Add remote origin
+### Step 4. Add remote origin
 
 ```
 git remote add origin  https://github.com/arunsinghchauhan38-arch/oci-terraform.git
 ```
 
-### Step 4. Stage the git 
+### Step 5. Stage the git 
 
 ```
 git add .
 ```
+
+### Step 6. Status check
+
+```
+git status
+```
+
+<img width="1317" height="657" alt="image" src="https://github.com/user-attachments/assets/d80da036-fc6b-41db-bbbf-020b936f14d1" />
+ 
+
+### Step 7. Commit 
+
+```
+git commit -m "initial commit"
+```
+
+<img width="911" height="295" alt="image" src="https://github.com/user-attachments/assets/2c5270ff-be83-4c10-b873-249f2d13bf4c" />
+
+When we run this command a error will come "Author identity unknown" to resolve this issue we will provide the user email id and user name details 
+
+
+```
+git config --global user.email "arunsinghchauhan38@gmail.com"
+git config --global user.name "Arun"
+```
+<img width="1047" height="35" alt="image" src="https://github.com/user-attachments/assets/df4e831c-c452-4aed-adf1-ec4f55ffa520" />
+
+
+again run command 
+
+```
+git commit -m "initial commit"
+```
+ 
+<img width="1350" height="619" alt="image" src="https://github.com/user-attachments/assets/64825cd8-f388-46e6-be6e-6d8306fc5b36" />
+
+### Step 8. Push
+
+```
+git push -u origin master
+```
+after run command asking for the username. so for username we will provide our github account username. 
+after giving username its asking for the password of our github account. so we will provide the our github account password. 
+
+<img width="662" height="63" alt="image" src="https://github.com/user-attachments/assets/1ccf6744-7f88-4e63-a6b8-40208f45360a" />
 
 
