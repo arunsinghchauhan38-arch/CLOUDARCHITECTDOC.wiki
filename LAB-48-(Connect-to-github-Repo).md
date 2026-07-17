@@ -85,4 +85,22 @@ after giving username its asking for the password of our github account. so we w
 
 <img width="662" height="63" alt="image" src="https://github.com/user-attachments/assets/1ccf6744-7f88-4e63-a6b8-40208f45360a" />
 
+<img width="1127" height="308" alt="image" src="https://github.com/user-attachments/assets/b3dbd73d-2fb1-45db-af08-c156df65b43c" />
+
+### Step 9. Go to Github window 
+
+In github window we see master and main branches. 
+
+master represent our local folder root branch
+main represent our git repo root branch 
+
+<img width="1147" height="612" alt="image" src="https://github.com/user-attachments/assets/5e25d84f-d4eb-41c0-87dd-77660d137c74" />
+
+
+
+<img width="1146" height="713" alt="image" src="https://github.com/user-attachments/assets/42655b00-24d5-406a-bcf8-f353102264c2" />
+
+
+
+<img width="1147" height="612" alt="image" src="https://github.com/user-attachments/assets/025dd5d9-55f4-4e96-b937-27e2294c729f" />
 
