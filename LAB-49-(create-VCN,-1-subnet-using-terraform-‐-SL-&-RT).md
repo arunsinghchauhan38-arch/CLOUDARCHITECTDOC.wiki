@@ -93,5 +93,10 @@ CIDR Block: 10.0.1.0/24
 ### Step 3 Create asus_app.tf file inside vcn template folder
 
 
-### Step 4. 
+### Step 4. Create main.tf file inside vc template folder
+
+
+### Step 5. Create provider.tf file inside vcn template folder
+
+
 
