@@ -80,15 +80,18 @@ CIDR Block: 10.0.1.0/24
 
 
 
-Step 1 Create VCN
+### Step 1 Create VCN from oci console 
 
 
 <img width="1907" height="872" alt="image" src="https://github.com/user-attachments/assets/11351300-79ba-4a84-a2ae-d384a5990320" />
 
 
-Step 2 Create VCN template Folder
+### Step 2 Open Code editor and  Create VCN template Folder 
 
 <img width="1847" height="247" alt="image" src="https://github.com/user-attachments/assets/ef1931a9-51fa-4e3d-a6b4-31e41544a0a3" />
 
-Step 3 Create main.tf file inside vcn template folder
+### Step 3 Create asus_app.tf file inside vcn template folder
+
+
+### Step 4. 
 
