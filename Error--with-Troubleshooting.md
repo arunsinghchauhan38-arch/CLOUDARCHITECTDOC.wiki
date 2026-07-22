@@ -19,3 +19,16 @@ terraform init
 ```
 
 <img width="1467" height="583" alt="image" src="https://github.com/user-attachments/assets/c4f6867f-f585-4fef-9993-b67321d2d0cd" />
+
+
+
+Lab 49 
+
+
+<img width="1313" height="433" alt="image" src="https://github.com/user-attachments/assets/2a110f0b-e83b-4f70-9203-94f1e706426f" />
+
+
+
+
+
+
