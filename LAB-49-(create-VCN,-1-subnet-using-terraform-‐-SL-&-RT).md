@@ -415,5 +415,265 @@ terraform_network_template/
 ```
 
 
+**route_table.tf** – Configure the OCI Route Table resource.
+
+```
+  resource "oci_core_route_table" "asus_route_table" {
+
+  compartment_id = var.compartment_ocid
+
+  vcn_id = oci_core_vcn.generated_oci_core_vcn.id
+
+  display_name = var.route_table_name
+
+}
+```
+
+**subnet.tf** – Configure the OCI Private Subnet resource.
+
+```
+resource "oci_core_subnet" "asus_private_subnet" {
+
+  for_each                  = var.subnets
+
+  compartment_id            = var.compartment_ocid
+
+  vcn_id                     = oci_core_vcn.generated_oci_core_vcn.id
+
+  display_name               = each.value.display_name
+
+  cidr_block                 = each.value.cidr_block
+
+  dns_label                  = each.value.dns_label
+
+  prohibit_public_ip_on_vnic = each.value.prohibit_public_ip_on_vnic
+
+  route_table_id             = oci_core_route_table.asus_route_table.id
+
+  security_list_ids          = [
+                 oci_core_security_list.asus_security_list.id
+  ]
+
+}
+```
+
+**Important Note:** existing vcn.tf, variable.tf, and privkey.pem files will remain unchanged.
+
+### Step 2.Update the Template Module Variables
+
+Update the existing terraform_network_template/variable.tf file.
+
+The existing VCN variables remain unchanged.
+
+Add the following variables.
+
+
+```
+  variable "security_list_name" {
+  description = "Security List Name"
+  type        = string
+}
+
+variable "route_table_name" {
+  description = "Route Table Name"
+  type        = string
+}
+
+variable "ssh_source_1" {
+  description = "First SSH Source CIDR"
+  type        = string
+}
+
+variable "ssh_source_2" {
+  description = "Second SSH Source CIDR"
+  type        = string
+}
+
+variable "subnets" {
+  description = "Subnet Configuration"
+}
+```
+
+### Step 3. Update the Root Module
+
+Navigate to the existing network directory and update the following Terraform configuration files to incorporate the new network resources and variable definitions:
+
+```
+network/
+├── asus_network.tf
+├── variable.tf
+└── terraform.tfvars
+```
+
+### Step 4. Update amazon_network.tf
+
+Modify the amazon_network.tf file to extend the reusable terraform_network_template module.
+
+Add the following input variables to support the creation and configuration of the Security List, Route Table, and Private Subnet resources. 
+
+```
+security_list_name = var.security_list_name
+route_table_name   = var.route_table_name
+
+ssh_source_1       = var.ssh_source_1
+ssh_source_2       = var.ssh_source_2
+
+subnets            = var.subnets
+```
+
+These variables enable the module to provision and manage the additional networking components in a reusable and configurable manner.
+
+### Step 5.Update the Root Module Variables
+
+Update the existing network/variable.tf file to define the input variables required for the newly added networking resources.
+
+The existing VCN-related variables remain unchanged. 
+
+Add the following variable definitions to support the configuration of the Security List, Route Table, and Private Subnet resources in the root module. These variables will be passed to the reusable terraform_network_template module during deployment.
+
+```
+  variable "security_list_name" {
+  description = "Security List Name"
+  type        = string
+}
+
+variable "route_table_name" {
+  description = "Route Table Name"
+  type        = string
+}
+
+variable "ssh_source_1" {
+  description = "First SSH Source CIDR"
+  type        = string
+}
+
+variable "ssh_source_2" {
+  description = "Second SSH Source CIDR"
+  type        = string
+}
+
+variable "subnets" {
+  description = "Subnet Configuration"
+}
+```
+
+### Step 6. Update terraform.tfvars
+
+Update the existing terraform.tfvars file to provide values for the newly added input variables.
+
+The existing VCN configuration remains unchanged. 
+
+Add the following configuration values to define the Security List, Route Table, and Private Subnet settings that will be used during the Terraform deployment.
+
+
+```
+security_list_name = "asus_sl"
+
+route_table_name = "asus_rt"
+
+ssh_source_1 = "10.0.0.0/24"
+
+ssh_source_2 = "10.0.1.0/24"
+
+subnets = {
+  app = {
+    display_name               = "amazon_pvt_subnet"
+    cidr_block                 = "10.0.1.0/26"
+    dns_label                  = "asuspvt"
+    prohibit_public_ip_on_vnic = true
+  }
+}
+```
+### Step 7: Verify the Updated Project Structure
+
+After completing the configuration, the project structure should look like this.
+
+
+```
+network_codes/
+│
+├── terraform_network_template/
+│   ├── vcn.tf
+│   ├── security_list.tf
+│   ├── route_table.tf
+│   ├── subnet.tf
+│   ├── variable.tf
+│   └── priv.pem
+│
+└── network/
+    ├── asus_network.tf
+    ├── provider.tf
+    ├── terraform.tfvars
+    └── variable.tf
+```
+
+<img width="657" height="437" alt="image" src="https://github.com/user-attachments/assets/d9c774b4-f326-46ba-b594-f690778b6f65" />
+
+### step 8. Open the Integrated Terminal
+
+In Oci Code editor, right-click the network folder and select Open in Integrated Terminal.
+
+### Step 9. Initialize Terraform
+
+Since new Terraform resources and input variables have been added to the existing project, reinitialize the Terraform working directory to download any required providers and update the module configuration.
+
+```
+terrraform init
+```
+Verify that the initialization completes successfully before proceeding.
+
+### Step 10.Review the Execution Plan
+
+Review the execution plan to validate the changes before provisioning the additional networking resources.
+
+```
+terraform plan
+```
+
+Confirm that Terraform plans to create the following resources:
+
+* **Security List**
+* **Route Table**
+* **Private Subnet**
+
+Note: The existing asus_vcn should remain unchanged and must not be recreated.
+
+### Step 11. Create the Remaining Network Resources
+
+Apply the Terraform configuration to provision the remaining network resources.
+
+```
+terraform apply
+```
+When prompted for confirmation, enter:
+
+```yes``
+
+Terraform will create the following resources and associate them with the existing asus_vcn:
+
+* **Security List (asus_sl)**
+* **Route Table (asus_rt)**
+* **Private Subnet (asus_pvt_subnet)**
+
+
+### Step 12. Verify the Network Resources
+
+After the deployment completes successfully, verify the resources in the Oracle Cloud Infrastructure (OCI) Console.
+
+Navigate to:
+
+OCI Console → Networking → Virtual Cloud Networks → asus_vcn
+
+Ensure that the following resources have been created successfully:
+
+<img width="249" height="121" alt="image" src="https://github.com/user-attachments/assets/7ca60fd1-aaa1-40ee-b006-d4e798885b19" />
+
+Additionally, verify the following configurations:
+
+* The Security List contains the configured SSH ingress rules.
+* The Route Table is associated with the Private Subnet.
+* The Private Subnet is associated with the Security List.
+* Public IP assignment is disabled for the Private Subnet.
+* The Private Subnet is created within the existing asus_vcn and uses the configured CIDR block.
 
 
