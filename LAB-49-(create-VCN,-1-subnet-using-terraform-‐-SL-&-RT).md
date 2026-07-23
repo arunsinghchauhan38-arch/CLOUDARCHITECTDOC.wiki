@@ -78,20 +78,22 @@ CIDR Block: 10.0.1.0/24
 
 <img width="1024" height="1536" alt="Copilot_20260721_210834" src="https://github.com/user-attachments/assets/5e8c6540-347a-457b-a7cc-07a16919d097" />
 
+The VCN, subnet, security list, and route table configuration will be prepared in multiple stages. The steps involved in each stage are described below.
 
+## Stage 1 Create vcn stack file for terraform 
 
-### Step 1 Create VCN from oci console 
-
+### Create VCN from oci console 
 
 <img width="1887" height="867" alt="image" src="https://github.com/user-attachments/assets/a4e9b533-984e-4eb7-933d-a80e3d73c887" />
 
+## Stage 2 Create and configure the Terraform Network and Root Modules.
 
-### Step 2 Open Code editor and  Create the project directory named vcn_codes
+### Step 1 Open Code editor and  Create the project directory named vcn_codes
 
 <img width="446" height="37" alt="image" src="https://github.com/user-attachments/assets/d0424413-803a-402e-9f84-78c493de2410" />
 
 
-### Step 3 Create folder terraform_network_template inside vcn_codes directory
+### Step 2 Create folder terraform_network_template inside vcn_codes directory
 
 Create and configure the following files inside the folder:
 
@@ -145,7 +147,7 @@ variable "dns_label" {
 
 **priv.pem** – Store the OCI API private key used for authentication.
 
-### Step 4. Create the Root Module Folder and Configure the Files  
+### Step 3. Create the Root Module Folder and Configure the Files  
 
 Within the **network_codes directory**, create a new folder named **network.**
 
@@ -228,7 +230,7 @@ dns_label        = "asusvcn"
 is_ipv6enabled   = false
 ```
 
-### Step 5. Verify the Project Structure  
+### Step 4. Verify the Project Structure  
 
 After completing the configuration, the project directory should be organized as follows:
 
@@ -248,6 +250,170 @@ network_codes/
 ```
 
 <img width="455" height="516" alt="image" src="https://github.com/user-attachments/assets/72b9eea0-fbf0-4464-a8d7-9c2208ad66d4" />
+
+
+### step 5: Open the Integrated Terminal
+
+* Open code editor in oci console.
+* Right-click the network folder in the Explorer pane.
+* Select Open in Integrated Terminal.
+
+The terminal will open with the network directory as the current working directory.
+
+### Step 6: Initialize Terraform
+
+Initialize the Terraform working directory. This command downloads the required provider plugins and prepares the project for deployment.
+
+```
+terraform init
+```
+
+### Step 7: Review the Terraform Execution Plan
+
+Before creating any resources, review the execution plan to validate the changes Terraform will make.
+
+```
+terraform plan
+```
+**Verify the following:**
+
+* Terraform plans to create the Virtual Cloud Network (VCN).
+* The VCN name, CIDR block, and compartment details match your configuration.
+* No unexpected resources are listed for creation, modification, or deletion.
+
+### Step 8: Create the VCN
+
+Apply the Terraform configuration to provision the OCI resources.
+
+```
+terraform apply
+```
+When prompted, type:
+
+```
+yes
+```
+
+Terraform will begin creating the Virtual Cloud Network (VCN) and any associated resources defined in the configuration.
+
+Expected Result:
+
+Terraform provisions the resources successfully.
+
+A message similar to the following is displayed:
+
+```
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+```
+
+### Step 9 : Verify the VCN in the OCI Console
+
+After the terraform apply command completes successfully, verify that the VCN has been created.
+
+Sign in to the Oracle Cloud Infrastructure (OCI) Console.
+
+1. Navigate to Networking → Virtual Cloud Networks.
+2. Select the appropriate Compartment (for example, asus_app_network).
+3. Verify that the asus_vcn is listed.
+
+**Validate the following:**
+
+* The VCN amazon_vcn exists.
+* The configured CIDR block is correct.
+* The VCN status is Available.
+* The VCN has been created in the correct compartment.
+
+**Note:** If the VCN is visible and its status is Available, the Terraform deployment has completed successfully.
+
+<img width="1370" height="384" alt="image" src="https://github.com/user-attachments/assets/f54ab73c-5335-4ee7-b212-8932656adba1" />
+
+
+## Stage 3. Extend the Terraform Network and Root Modules
+
+### Step 1. Create Additional Resource Files in the Template Module
+
+Navigate to the existing terraform_network_template module folder.
+
+Create and configure the following Terraform resource files to define additional network components such as Security Lists, Route Tables, and Subnets.
+
+**Module Folder Structure:**
+
+```
+terraform_network_template/
+├── security_list.tf
+├── route_table.tf
+└── subnet.tf
+```
+
+**security_list.tf** – Configure the OCI Security List resource.
+
+```
+  resource "oci_core_security_list" "asus_security_list" {
+
+  compartment_id = var.compartment_ocid
+
+  vcn_id = oci_core_vcn.generated_oci_core_vcn.id
+
+  display_name = var.security_list_name
+
+  defined_tags = var.defined_tags
+
+  
+  # Ingress Rule - SSH from Hub VCN
+  
+  ingress_security_rules {
+
+    protocol = "6"
+
+    source = var.ssh_source_1
+
+    source_type = "CIDR_BLOCK"
+
+    tcp_options {
+
+      min = 22
+    
+      max = 22
+
+    }
+
+  }
+
+ 
+  # Ingress Rule - Allow Internal VCN Communication
+
+
+  ingress_security_rules {
+
+    protocol = "6"
+
+  source = var.ssh_source_2
+
+  source_type = "CIDR_BLOCK"
+
+  tcp_options {
+    min = 22
+    max = 22
+  }
+
+}
+  
+  # Egress Rule - Allow All Outbound Traffic
+
+
+  egress_security_rules {
+
+    protocol = "all"
+
+    destination = "0.0.0.0/0"
+
+    destination_type = "CIDR_BLOCK"
+
+  }
+
+}
+```
+
 
 
 
