@@ -676,4 +676,22 @@ Additionally, verify the following configurations:
 * Public IP assignment is disabled for the Private Subnet.
 * The Private Subnet is created within the existing asus_vcn and uses the configured CIDR block.
 
+<img width="1620" height="685" alt="image" src="https://github.com/user-attachments/assets/bda00472-1034-4084-ada9-ebddf0ec5c44" />
+
+
+<img width="1587" height="928" alt="image" src="https://github.com/user-attachments/assets/657073b7-9c96-40ca-94c3-3073db5a2344" />
+
+<img width="1596" height="632" alt="image" src="https://github.com/user-attachments/assets/d2ad5d45-bef3-4f5b-959e-b17fafd970dc" />
+
+<img width="1571" height="657" alt="image" src="https://github.com/user-attachments/assets/1ff2c175-2553-4e96-90e3-af09ec806337" />
+
+<img width="1577" height="678" alt="image" src="https://github.com/user-attachments/assets/c74540d3-5692-40e4-814f-ecbabc011aa5" />
+
+<img width="1558" height="334" alt="image" src="https://github.com/user-attachments/assets/139e261e-e94d-40e3-add6-1f2d584730b5" />
+
+
+
+
+
+
 
