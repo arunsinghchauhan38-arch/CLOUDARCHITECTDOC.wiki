@@ -208,55 +208,92 @@ Port 22 connected Successfully
 ```
 mkdir keys
 ```
-<img width="798" height="99" alt="image" src="https://github.com/user-attachments/assets/96aa0460-7b1e-4802-a35e-a82bdef24e07" />
+<img width="801" height="23" alt="image" src="https://github.com/user-attachments/assets/8727a2d2-c4b5-4b2a-922c-d3c2e0c9541b" />
 
-Navigate to the directory and create a file with the .pem extension. Paste the private key content into the file and save it.
+Check the created Directory
+
+```
+ls -lrth
+```
+
+Directory Name keys created
+
+<img width="802" height="77" alt="image" src="https://github.com/user-attachments/assets/233bb8de-6859-416d-8adb-96cb9ff5fb8b" />
+
+2. Now we go into directory key
 
 ```
 cd keys
 ```
 
-```
-vi privatekey.pem
-```
+<img width="1817" height="57" alt="image" src="https://github.com/user-attachments/assets/ad082fac-3d65-4b27-8422-6e195197ab51" />
+
+4. Next we create file in keys directory
 
 ```
-cat privatekey.pem
+vi privkey.pem
 ```
 
-<img width="689" height="589" alt="image" src="https://github.com/user-attachments/assets/31c6c31c-11c0-470b-af2b-bf5ca989967f" />
+5. Now we insert the our private Key here
 
-Set the permissions
-
-```
-chmod 600 privatekey.pem
-```
+To Enter the key press
 
 ```
-ls -lrth privatekey.pem
+ESC key + i Key
 ```
 
-<img width="703" height="159" alt="image" src="https://github.com/user-attachments/assets/6d836b6c-ef53-41b9-809c-de5bd3c7a95d" />
+To Save the File Press
+
+```
+ESC key + : + wq + ! (esc:wq!)
+```
+
+<img width="772" height="586" alt="image" src="https://github.com/user-attachments/assets/e16590b8-d92f-4e21-93f2-8ed923915f6f" />
+
+we save the key and exit from the vi editor.
+
+Now Check key and its permission
+
+```
+ls -lrth
+```
+
+<img width="808" height="78" alt="image" src="https://github.com/user-attachments/assets/c2935d62-c860-4e13-9164-4f51a618555d" />
+
+6. Now we have to change the permission of the Private key and give permission only to the owner
+
+```
+chmod 600 privkey.pem
+```
+
+```
+ls -lrth
+```
+
+<img width="806" height="101" alt="image" src="https://github.com/user-attachments/assets/0120009c-a253-4b62-9d60-7e9e51efe4ba" />
+
+7. Login in Asus spoke Private Subnet
+
+```
+ssh -i /home/opc/keys/privkey.pem opc@10.0.1.51
+```
+
+Type Yes
+
+Now we successfully login into the asus spoke Application server by hub pvt subnet.
+
+<img width="1704" height="196" alt="image" src="https://github.com/user-attachments/assets/82ecb236-2747-4c4a-a455-8205b4dfa454" />
+
+8. Validate the Custom Image Software
 
 
+After launching a new instance using the Custom Image, log in to the system and verify that all required software packages and configurations are correctly applied.
 
-3. Configure SSH Security Rules
+To verify installation
 
-In the Spoke VCN Security List, add an SSH ingress rule:
-
-Protocol: TCP
-
-Source CIDR: 10.0.0.0/25 (Hub subnet)
-
-Destination Port: 22
-
-Ensure outbound SSH traffic is allowed from the Hub VCN side.
-
-<img width="1511" height="783" alt="image" src="https://github.com/user-attachments/assets/ca815e0b-33ae-4c08-a9de-96733f538bf5" />
+```
+yum list installed unzip curl httpd telnet
+```
 
 
-4. SSH from Bastion to Private Instance
-
-Connect using the private key:
-
-ssh -i /root/keys/privatekey.pem opc@10.0.1.51
+<img width="1898" height="180" alt="image" src="https://github.com/user-attachments/assets/3ff688b0-f305-4cf6-9dae-2d6834aaefda" />
