@@ -147,6 +147,50 @@ Hub and spoke connectivity paired successfully and its work well.
 
 <img width="832" height="529" alt="image" src="https://github.com/user-attachments/assets/51886118-9a06-45f7-b20c-1332e4dbea3d" />
 
+
+### Step 8. Update Port 
+
+Now we Update port in our security list.
+
+To Update Port we first go to the public subnet and update the port 22 in egress rules.
+
+Public Subnet Egress Rules
+
+Destination CIDR - 10.0.1.0/26 (asus Pvt subnet)
+
+IP Protocol - TCP
+
+Destination Port Range - 22
+
+<img width="1506" height="643" alt="image" src="https://github.com/user-attachments/assets/018322fc-f9e7-4c89-9fab-4ef8ff3d30ad" />
+
+
+Now we update Ingress Rules of ASUS Private subnet
+
+Private Subnet Ingress Rules
+
+CIDR Rang 10.0.0.0/25 (HUB Public Subnet)
+
+Protocol - TCP
+
+Destination Port - 22
+
+
+<img width="1556" height="477" alt="image" src="https://github.com/user-attachments/assets/1f4a9b8d-50d6-420a-8afc-2643da114652" />
+
+
+After Adding port in both Hub Public and Asus Private subnet. We Try to check port Connectivity by the telnet Command in hub Public Subnet.
+
+```
+telnet 10.0.1.51 22
+```
+
+Port 22 connected Successfully
+
+<img width="805" height="163" alt="image" src="https://github.com/user-attachments/assets/6e782ef9-2184-47a1-b912-ce5e0af28a7f" />
+
+
+
 ## 3. 🔐 SSH Connectivity & Custom Image Validation
 
 ### 1. Add SSH Public Key During Instance Creation
