@@ -107,30 +107,23 @@ This provides outbound internet connectivity while keeping the VM private.
 
 
 
-**Lab Objective**
+## **🎯 Lab Objective**
 
-In this lab, we will configure an OCI NAT Gateway to provide controlled outbound internet connectivity to a private instance without assigning a public IP address to the instance.
+In this lab, we will configure an OCI NAT Gateway to provide controlled outbound internet connectivity to a private instance without assigning a public IP address.
 
-The primary objective is to allow a private spoke server to access the internet for legitimate outbound activities such as installing software, downloading security updates, and retrieving required packages, while keeping the instance inaccessible from the public internet.
+The objective is to allow a private spoke server to:
 
+* Install software
 
+* Download security updates
 
+* Retrieve required packages
 
-
-
-
-
-
-
+—all while ensuring the instance remains inaccessible from the public internet.
 
 
 
 
-In this lab we create NAT Gateway and with use of natgateway we will connect our private instance with internet secretly.
-
-
-
-We want to install some important software in our pvt spoke server but we can't install it because our intance is private and its has no internet connectivity 
 
 let's try to install telnet software in our asus spoke app server
 
@@ -141,36 +134,96 @@ as we seen that software could't install due to non internet connectivity
 
 
 
-Steps to Create NAT GAteway 
+## 🛠 Steps to Configure NAT Gateway
 
-Navigation Path 
-Networking - Virtual cloud Network - asus_VCN - Gateway - NAT Gateways
+### 1. Create a NAT Gateway
 
+**Navigation Path:**  
+
+Networking → Virtual Cloud Network (VCN) → asus_VCN → Gateways → NAT Gateways
+
+During creation, always **select Ephemeral Public IP Address.**
+
+This option provides a lifetime-bounded public IP address managed by Oracle.
 
 <img width="1872" height="875" alt="image" src="https://github.com/user-attachments/assets/1f0af226-22a6-4f32-b585-4f1ffa973dcb" />
 
 <img width="1516" height="402" alt="image" src="https://github.com/user-attachments/assets/eae5ed59-85c5-4bac-8054-65d5159ff0ff" />
 
-Note :-  At the time of NAT GATEWAY creation  WE ALWAYS SELECT Ephemeral Public IP Address. Because in this option oracle provide us lifetime bounded public ip address. 
 
+### 2. Update Route Table
 
+Add a route rule in the private subnet’s route table:
 
+* Destination CIDR: 0.0.0.0/0
 
-Next Step is creating route rule in private subnet 
-
+* Target: NAT Gateway
 
 <img width="1903" height="883" alt="image" src="https://github.com/user-attachments/assets/dc1be432-de75-42bf-a6f1-b71c3fe31358" />
 
 <img width="1621" height="727" alt="image" src="https://github.com/user-attachments/assets/79044176-1d9a-498c-9c69-b3ac0da7f564" />
 
 
-as soon as we added this rules in our route rule telnet software installation started automattcaly started 
+### 3. Validate Connectivity
 
+Once the route rule is added, the private VM can initiate outbound connections.
+
+For example, installing telnet software on the private spoke server will now succeed, as the NAT Gateway provides internet access.
 
 <img width="1893" height="93" alt="image" src="https://github.com/user-attachments/assets/b21c9d81-82d8-40ff-9be3-46e2b0a86448" />
 
 <img width="1898" height="829" alt="image" src="https://github.com/user-attachments/assets/674548d1-7fb7-4742-a98e-572f4238f342" />
 
 
+### ❓ Question: How does OCI resolve conflicting routes?
 
 
+✅ Answer:
+
+Oracle Cloud Infrastructure (OCI) uses the Longest Prefix Match (LPM) technique to resolve conflicting routes.
+
+When multiple route rules match the same destination, OCI selects the most specific route—the one with the longest prefix length.
+
+
+📌 Example Route Table
+
+```
+10.0.0.0/25 → hub_drg
+0.0.0.0/0   → nat_gw
+```
+* If the destination is 10.0.0.10, both routes technically match.
+
+* However, 10.0.0.0/25 is more specific than 0.0.0.0/0, so OCI forwards the traffic through the DRG.
+
+For internet traffic such as 8.8.8.8:
+
+* The specific 10.0.0.0/25 route does not match.
+
+* OCI uses the default route:
+
+
+```
+8.8.8.8 → 0.0.0.0/0 → NAT Gateway
+```
+
+### 🔑 Key Principle
+
+More specific route wins.  
+
+Prefix length determines specificity:
+
+```
+/25  >  /16  >  /8  >  /0
+```
+
+
+### 📊 Summary
+
+* OCI evaluates all matching routes.
+
+* The route with the longest prefix (most specific match) is selected.
+
+* This ensures precise routing for private networks while still allowing default routes for general internet traffic.
+
+
+<img width="1536" height="1024" alt="Copilot_20260822_183550" src="https://github.com/user-attachments/assets/a5c4b5eb-316f-45cd-ae14-d308ff7efb29" />
