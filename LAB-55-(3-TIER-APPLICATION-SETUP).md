@@ -1781,3 +1781,338 @@ Connect to the server using SSH/Bastion.
 
 Step 2 — Install Apache Web Server
 
+```
+yum install httpd
+```
+
+
+Step 3 — Start and Enable Apache
+
+```
+systemctl start httpd
+
+systemctl enable httpd
+```
+
+Verify:
+
+```
+systemctl status httpd
+```
+
+The status should show:
+
+Active: active (running)
+
+<img width="1752" height="477" alt="image" src="https://github.com/user-attachments/assets/c80d77ee-b843-42bc-8730-ff0396a5ea0f" />
+
+<img width="1522" height="317" alt="image" src="https://github.com/user-attachments/assets/dc9a7242-3318-4017-9eb7-dcb761999aed" />
+
+<img width="1895" height="1135" alt="image" src="https://github.com/user-attachments/assets/b3fd9617-8618-4ddf-b3ee-4ee47eaa6ac1" />
+
+<img width="1897" height="1146" alt="image" src="https://github.com/user-attachments/assets/ceccef3d-1fc8-476f-b26e-ed79a327803f" />
+
+Step 4 — Create the Website
+
+```
+cd /var/www/html
+```
+
+```
+vi index.html
+```
+
+Add:
+
+:wq! → Save and exit.
+
+
+
+Step 5 — Allow HTTP Port 80 in OS Firewall
+
+Start firewall service
+
+```
+firewall-cmd --permanent --add-port=80/tcp
+```
+
+
+```
+firewall-cmd --reload
+```
+
+Verify:
+
+```
+firewall-cmd --list-ports
+```
+
+http should be listed.
+
+<img width="805" height="267" alt="image" src="https://github.com/user-attachments/assets/9d04bf28-a13d-4804-bf26-1b18d24dd15d" />
+
+Step 6 — Verify Port 80
+
+```
+ss -lntp | grep :80
+```
+
+<img width="803" height="282" alt="image" src="https://github.com/user-attachments/assets/f6e697b3-fafc-4473-a483-6940334cae2e" />
+
+Step 7 — Verify the Website Locally
+
+```
+curl http://localhost
+```
+
+Expected output:
+
+Website content
+
+This confirms that the web server and website are working locally.
+
+<img width="1817" height="1140" alt="image" src="https://github.com/user-attachments/assets/0079e025-07a6-495f-b7d8-a6483680ddb7" />
+
+Note: We are currently configuring only one server. Repeat the same steps on the second server as well to ensure that both servers have the same web server, website configuration, port 80, and OS firewall settings
+
+
+## Load Balancer Setup
+
+### Step 1: Add Details
+* Enter a suitable name for the Load Balancer.
+
+### 2.Visibility Type:
+
+* Select Public.
+
+### 3.Assign a Public IP Address:
+
+* Select Ephemeral or Reserved, based on the requirement.
+
+* For a fixed public IP, select Reserved.
+
+### 4.Choose Networking:
+
+* Select the appropriate Compartment.
+
+* Select the required VCN.
+
+* Select the Web Subnet where the Load Balancer will be deployed.
+
+### 5.Network Security Groups:
+
+### Select the appropriate NSG if NSGs are being used.
+
+### Otherwise, leave this option unconfigured.
+
+### 6.Bandwidth:
+
+* Select the required Minimum Bandwidth.
+
+* Select the required Maximum Bandwidth according to expected traffic.
+
+### 7.Security:
+
+* Enable Web Application Firewall (WAF) if application-layer protection is required.
+
+* Otherwise, leave it disabled.
+
+### 8.Acceleration:
+
+* Enable Acceleration if required for the application.
+
+Click Next.
+
+<img width="1902" height="742" alt="image" src="https://github.com/user-attachments/assets/9a55cf88-8222-4b81-b416-a56c0d4a6530" />
+
+<img width="1897" height="710" alt="image" src="https://github.com/user-attachments/assets/b3668ced-7025-4c87-82f0-ad6f6dfa1382" />
+
+<img width="1895" height="907" alt="image" src="https://github.com/user-attachments/assets/aa571b63-5ea1-4f06-97a0-bc848611c51a" />
+
+### Step 2: Choose Backends
+
+Load Balancing Policy
+
+Select the appropriate policy based on the application requirement:
+
+1. Weighted Round Robin — distributes traffic according to assigned weights.
+
+2. IP Hash — directs requests from the same client to the same backend.
+
+3. Least Connections — sends traffic to the backend with the fewest active connections.
+
+For a standard web application, Weighted Round Robin can be selected.
+
+Select Backend Servers
+
+Select the Backend Compartment.
+
+Select the required backend instances.
+
+Add the required backend servers to the backend set.
+
+Verify that the selected backend servers are added successfully.
+
+Specify Health Check Policy
+
+Configure the health check for the backend servers:
+
+Protocol: Select TCP
+
+Port: 80
+
+Interval: Configure the required interval.
+
+Timeout: Configure the required timeout.
+
+Number of Retries: Configure the required retry count.
+
+Backend Set
+
+Enter a suitable Backend Set Name.
+Max Connections
+
+Enable and configure this option if the application requires a maximum connection limit. Otherwise, leave it disabled.
+Security List
+
+Select the appropriate option:
+
+Manually configure security list rules,
+or
+
+Automatically add security list rules
+For controlled environments, manually configuring the required rules provides better control.
+
+Session Persistence
+
+Select the appropriate option:
+
+Disable session persistence when requests can be handled by any backend.
+
+Enable cookie-based persistence when the application requires client sessions to remain on the same backend.
+
+Click Next.
+
+<img width="1896" height="855" alt="image" src="https://github.com/user-attachments/assets/a438717b-4932-4bbf-9f89-cddcbfdda4f4" />
+
+<img width="1901" height="905" alt="image" src="https://github.com/user-attachments/assets/1dce9449-bf05-448a-9790-af0bd0ae8982" />
+
+
+
+Step 3: Configure Listener
+Configure the listener:
+
+1.Listener Name
+
+Enter a suitable listener name.
+2.Traffic Type
+
+Select HTTP.
+3.Port
+
+Enter 80.
+SSL/TLS
+
+If HTTPS is required:
+
+Select HTTPS as the traffic type.
+
+Configure the required SSL certificate and TLS settings.
+
+If HTTP is being used:
+
+Keep SSL/TLS configuration disabled.
+Click Next.
+
+<img width="1902" height="902" alt="image" src="https://github.com/user-attachments/assets/9ce5406b-7240-4bc8-a289-0ad53c5d02da" />
+
+Step 4: Manage Logging
+Error Logs
+
+Enable Error Logging.
+
+Select an existing Log Group or create a new Log Group.
+
+Enter a suitable Log Name.
+
+•Configure the required log retention period.
+
+Access Logs
+
+Enable Access Logging.
+
+Select an existing Log Group or create a new Log Group.
+
+Enter a suitable Log Name.
+
+Configure the required log retention period.
+
+Request ID
+
+Enable Request ID.
+
+Configure the request ID header name if required.
+
+Click Next.
+
+<img width="1902" height="786" alt="image" src="https://github.com/user-attachments/assets/0dd39390-d664-4a05-bdbd-975418c783fa" />
+
+
+<img width="1897" height="745" alt="image" src="https://github.com/user-attachments/assets/7436336d-aacd-47df-8fff-06cb38dc45e6" />
+
+
+Step 5: Review and Create
+Review the Load Balancer configuration, including:
+
+Load Balancer details
+
+Web Subnet
+
+Backend Set and Backend Servers
+
+Health Check
+
+Listener
+
+Logging configuration
+
+If all configurations are correct, click Submit / Create Load Balancer.
+
+<img width="1880" height="817" alt="image" src="https://github.com/user-attachments/assets/7cb1c6e4-ae03-428a-964e-4baf9f8067db" />
+
+
+Step 6: Verify Load Balancer
+After the Load Balancer is created:
+
+1.Verify the Load Balancer status is Active.
+
+2.Verify the assigned IP address.
+
+3.Open Backend Sets.
+
+4.Verify all required backend servers are listed.
+
+5.Verify the backend port.
+
+6.Check the health status of each backend.
+
+7.Open Listeners and verify the listener status.
+
+8.Verify the listener is listening on the expected port.
+
+
+<img width="1576" height="867" alt="image" src="https://github.com/user-attachments/assets/c72c8e71-f590-4755-b596-4030f511b0dc" />
+
+<img width="1595" height="877" alt="image" src="https://github.com/user-attachments/assets/e4bcbd90-e856-4c4b-8275-2e2ec68c8bc1" />
+
+
+Note: The Load Balancer is currently showing a Critical backend health status. Therefore, the required network configuration, including Security Lists and Route Tables, must be completed to allow traffic between the Load Balancer and the backend servers.
+
+
+
+
+
+
+
+
+
