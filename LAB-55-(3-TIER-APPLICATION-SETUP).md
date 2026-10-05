@@ -77,3 +77,24 @@ This model enhances security, scalability, availability, and manageability in cl
 5. Database Servers → Handle queries (MySQL 3306, Oracle 1521, PostgreSQL 5432).
 
 6. Response Returned → Data flows back through Load Balancer → User.
+
+
+## Create Subnets with Dedicated Route Tables and Security Lists
+
+Create separate subnets for the Application Tier, Load Balancer Tier, and Database Tier, with a dedicated Route Table and Security List associated with each subnet.
+
+```
+asus_pvt_subnet
+ ├── asus_rt
+ └── asus_sl
+
+asus_web_subnet
+ ├── asus_web_rt
+ └── asus_web_sub_sl
+
+asus_db_subnet
+ ├── asus_db_rt
+ └── asus_db_sub_sl
+```
+
+<img width="1370" height="552" alt="image" src="https://github.com/user-attachments/assets/f7eabe2a-cfd5-4935-acee-7a80d87f8a38" />
