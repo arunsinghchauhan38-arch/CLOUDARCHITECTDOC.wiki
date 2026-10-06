@@ -220,7 +220,70 @@ Traffic Must Be Explicitly Allowed
 Appropriate Ingress + Egress Rules
 ```
 
+## Lab — Stateful vs. Stateless Security Lists Using SSH
+
+**Lab Objective**
+
+The objective of this lab is to understand the behavior and configuration differences between **Stateful** and **Stateless Security List rules** in Oracle Cloud Infrastructure (OCI).
+
+Using the existing **Bastion Server** and **Target Server**, we will establish SSH connectivity, modify the security rules from Stateful to Stateless, observe the resulting connectivity behavior, and then configure the required return-traffic rules to restore SSH connectivity.
+
+### In this lab, we will:
+
+* Verify SSH connectivity using **Stateful Security List rules**.
+* Convert the SSH rules to **Stateless**.
+* Test SSH connectivity and analyze the failure.
+* Configure explicit return-traffic rules.
+* Re-test SSH connectivity.
+* Understand TCP source and destination ports during an SSH session.
+* Compare Stateful and Stateless security behavior in OCI.
+
+
+<img width="696" height="226" alt="image" src="https://github.com/user-attachments/assets/9521f440-b3e5-490d-9d02-abeebef79d73" />
+
+<img width="690" height="265" alt="image" src="https://github.com/user-attachments/assets/4140901a-40cc-4399-81b6-12479433a77e" />
+
+## Part 1 — Verify Stateful SSH Connectivity
+
+### Step 1 — Verify the Target Server Security List
+
+OCI Console → Networking → VCN → asus_sl → Security Rules → Ingress Rules
+
+
+SSH Ingress Rule
+
+<img width="261" height="241" alt="image" src="https://github.com/user-attachments/assets/d535cbc3-f8f8-4cd6-82e2-d344bf12b1e3" />
+
+Explanation
+
+In OCI:
+
+Stateless = No
+       ↓
+Stateful Security Rule
+
+The rule permits TCP traffic destined for port 22 from the Bastion subnet.
+
+Because the rule is Stateful, OCI maintains connection state and automatically permits the corresponding return traffic for the established SSH connection.
+
+Verification
+
+Confirm that:
+
+Stateless = No
+
+This verifies that the SSH ingress rule is Stateful.
+
+<img width="1293" height="532" alt="image" src="https://github.com/user-attachments/assets/3a589193-9186-4cbc-9672-bfbab18ef224" />
+
+Step 2 — Verify the Bastion Server Security List
 
 
 
 
+
+
+
+
+
+<img width="1092" height="561" alt="image" src="https://github.com/user-attachments/assets/a413c5ff-ce13-4d98-8df8-c8984f04340a" />
