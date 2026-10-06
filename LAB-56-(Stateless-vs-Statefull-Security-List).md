@@ -334,3 +334,8 @@ After completing the verification, exit the Target Server:
 ```
 exit
 ```
+
+<img width="656" height="367" alt="image" src="https://github.com/user-attachments/assets/325c77f2-c88d-424b-8017-fe5079f64968" />
+
+<img width="660" height="384" alt="image" src="https://github.com/user-attachments/assets/de7bed90-3d1a-46b3-a75d-c22745536e1b" />
+
