@@ -2186,12 +2186,54 @@ Subnet: DB Subnet (10.0.1.96/27)
 
 Purpose: Hosts the database server.
 
-3.1 Configure DB Security List — Ingress
+### 3.1 Configure DB Security List — Ingress
 
 Add:
 
 <img width="951" height="98" alt="image" src="https://github.com/user-attachments/assets/5fbfbee9-a3b9-429a-a9f4-897d33b9133d" />
 
 <img width="1276" height="496" alt="image" src="https://github.com/user-attachments/assets/8fb30a47-e70c-4f6d-935c-4e25933d1023" />
+
+### 3.2 Configure DB Security List — Egress
+
+<img width="961" height="110" alt="image" src="https://github.com/user-attachments/assets/2bbe6712-9ed4-46b5-bf68-0e684e2e8065" />
+
+<img width="1274" height="339" alt="image" src="https://github.com/user-attachments/assets/63e82b53-03e0-48cd-89e3-e49f6f6860a5" />
+
+
+3.3 Configure DB Route Table
+
+Do not add an Internet Gateway or NAT Gateway default route if the database does not require Internet access.
+
+The VCN's local route will allow communication between the App and DB subnets.
+
+
+## Verify Load Balancer Connectivity
+
+After completing the Load Balancer and network configuration, verify that the application is accessible through the Load Balancer.
+
+1.Open the Load Balancer in the OCI Console.
+
+2.Copy the Public IP Address assigned to the Load Balancer.
+
+3.Open a web browser and enter the Load Balancer Public IP using HTTP:
+
+```
+http://<Load-Balancer-Public-IP>
+```
+
+4.Verify that the application website is displayed successfully.
+
+5.Refresh the page multiple times to verify that traffic is being distributed across the configured backend servers.
+
+6.Confirm that the backend servers are showing Healthy status in the Load Balancer backend set.
+
+Expected Result:
+
+The application website should be accessible through the Load Balancer Public IP, confirming that the Load Balancer, networking, listener, and backend connectivity are working correctly.
+
+<img width="1343" height="569" alt="image" src="https://github.com/user-attachments/assets/85196848-30cd-4f0d-a98a-aee344b4ac5d" />
+
+<img width="1225" height="620" alt="image" src="https://github.com/user-attachments/assets/f336ccb9-f51f-4380-bf02-ce46e22c9025" />
 
 
