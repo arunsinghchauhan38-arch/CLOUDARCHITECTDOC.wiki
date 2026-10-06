@@ -2108,11 +2108,90 @@ After the Load Balancer is created:
 
 Note: The Load Balancer is currently showing a Critical backend health status. Therefore, the required network configuration, including Security Lists and Route Tables, must be completed to allow traffic between the Load Balancer and the backend servers.
 
+## OCI Network Configuration
+
+After creating the Load Balancer, configure the Security Lists and Route Tables associated with the Web, App, and DB subnets.
+
+### Step 1: Configure Web Subnet
+
+Subnet: Web Subnet (10.0.1.128/27)
+
+Purpose: Hosts the public Load Balancer.
+
+1.1 Configure Web Security List — Ingress
+
+Add the following rule:
+
+<img width="777" height="73" alt="image" src="https://github.com/user-attachments/assets/33f25c90-2589-45a6-8ad1-aad885e320b4" />
+
+<img width="1275" height="480" alt="image" src="https://github.com/user-attachments/assets/6baa722f-7d76-448b-9b75-5cecfc2f16dc" />
 
 
+1.2 Configure Web Security List — Egress
+
+<img width="744" height="79" alt="image" src="https://github.com/user-attachments/assets/850f41e5-5aab-4327-8bd4-f8b7ddb49c43" />
+
+<img width="1286" height="290" alt="image" src="https://github.com/user-attachments/assets/848bc7ee-4410-4872-9403-3974f27e7af9" />
 
 
+1.3 Configure Web Route Table
+
+Add:
+
+<img width="871" height="85" alt="image" src="https://github.com/user-attachments/assets/a1ba590e-afdf-4467-bc2d-c2239131a4ce" />
+
+<img width="1282" height="472" alt="image" src="https://github.com/user-attachments/assets/31699d8e-68a0-4be2-a3f1-f116a48359bf" />
 
 
+### Step 2: Configure App Subnet
+
+Subnet: App Subnet (10.0.1.0/26)
+
+Purpose: Hosts the backend application/web servers.
+
+### 2.1 Configure App Security List — Ingress
+
+Add:
+
+<img width="931" height="104" alt="image" src="https://github.com/user-attachments/assets/d0938d68-6b53-4aa6-a70b-9fd9515b9cca" />
+
+<img width="1275" height="455" alt="image" src="https://github.com/user-attachments/assets/172170df-2775-4b4d-83df-8aee58937e5b" />
+
+
+If SSH administration is required, also add:
+
+<img width="938" height="89" alt="image" src="https://github.com/user-attachments/assets/263fd1b9-265a-43d2-adb5-7ca6466d9234" />
+
+### 2.2 Configure App Security List — Egress
+
+Add:
+
+<img width="944" height="155" alt="image" src="https://github.com/user-attachments/assets/31035b23-cbfd-4ef8-a5ec-a66b2bb46dc7" />
+
+<img width="1278" height="350" alt="image" src="https://github.com/user-attachments/assets/003fec8a-7987-448b-ba50-2cb54b02c0f0" />
+
+### 2.3 Configure App Route Table
+
+If the application servers require outbound Internet access, 
+
+add:
+
+<img width="960" height="117" alt="image" src="https://github.com/user-attachments/assets/d0b02d61-2ff3-4d26-a242-5f8d4ddb3662" />
+
+<img width="1281" height="480" alt="image" src="https://github.com/user-attachments/assets/8be8cff5-85fd-4506-9b8e-d5931d81ec72" />
+
+##  Step 3: Configure DB Subnet
+
+Subnet: DB Subnet (10.0.1.96/27)
+
+Purpose: Hosts the database server.
+
+3.1 Configure DB Security List — Ingress
+
+Add:
+
+<img width="951" height="98" alt="image" src="https://github.com/user-attachments/assets/5fbfbee9-a3b9-429a-a9f4-897d33b9133d" />
+
+<img width="1276" height="496" alt="image" src="https://github.com/user-attachments/assets/8fb30a47-e70c-4f6d-935c-4e25933d1023" />
 
 
