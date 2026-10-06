@@ -276,14 +276,61 @@ This verifies that the SSH ingress rule is Stateful.
 
 <img width="1293" height="532" alt="image" src="https://github.com/user-attachments/assets/3a589193-9186-4cbc-9672-bfbab18ef224" />
 
-Step 2 — Verify the Bastion Server Security List
+### Step 2 — Verify the Bastion Server Security List
 
+Navigate to:
 
+OCI Console → Networking → VCN → hub_publicsub_sl → Security Rules → Egress Rules
 
+Locate the SSH egress rule.
 
+SSH Egress Rule
 
-
-
-
+<img width="276" height="245" alt="image" src="https://github.com/user-attachments/assets/9694b12d-a9c6-4741-ba53-06522680bcfe" />
 
 <img width="1092" height="561" alt="image" src="https://github.com/user-attachments/assets/a413c5ff-ce13-4d98-8df8-c8984f04340a" />
+
+
+This rule permits the Bastion Server to initiate SSH traffic toward the Target Server.
+
+Because the rule is Stateful, OCI automatically permits the corresponding return traffic associated with the established connection.
+
+Verification
+
+Confirm that:
+
+Stateless = No
+
+### Step 3 — Test Stateful SSH Connectivity
+
+From the Bastion Server, initiate an SSH connection to the Target Server:
+
+```
+ssh opc@<TARGET_PRIVATE_IP>
+```
+
+
+Expected Result
+SSH Login Successful
+
+Successful authentication confirms that SSH connectivity between the Bastion Server and Target Server is functioning correctly with Stateful Security List rules.
+
+**Verify the Target Server**
+
+After logging in, verify the server identity:
+
+```
+hostname
+```
+
+Optionally, verify the assigned IP address:
+
+```
+hostname -I
+```
+
+After completing the verification, exit the Target Server:
+
+```
+exit
+```
