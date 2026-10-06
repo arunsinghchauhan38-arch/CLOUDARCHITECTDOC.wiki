@@ -339,3 +339,169 @@ exit
 
 <img width="660" height="384" alt="image" src="https://github.com/user-attachments/assets/de7bed90-3d1a-46b3-a75d-c22745536e1b" />
 
+## Part 2 — Convert SSH Rules to Stateless
+
+
+### Step 4: Change Target Server SSH Rule
+
+Navigate to asus_sl → Ingress Rules → TCP/22 Rule → Edit
+
+Update:
+
+Stateless: No → Yes
+
+Keep all other values unchanged.
+
+Click Save Changes.
+
+✅ Target Server ingress rule updated.
+
+<img width="1515" height="872" alt="image" src="https://github.com/user-attachments/assets/b95bcc3d-8f1e-428e-817d-8972129dc17c" />
+
+<img width="1562" height="746" alt="image" src="https://github.com/user-attachments/assets/6fecabbe-0706-4e0f-abe3-efc6c2b45407" />
+
+### Step 5: Change Bastion SSH Rule
+
+Navigate to hub_publicsub_sl → Egress Rules → TCP/22 Rule → Edit
+
+Update:
+
+Stateless: No → Yes
+
+Keep all other values unchanged.
+
+Click Save Changes.
+
+✅ Bastion egress rule updated.
+
+<img width="1517" height="872" alt="image" src="https://github.com/user-attachments/assets/5d21af22-7f1b-408d-b4e4-3b514455d14d" />
+
+<img width="1557" height="747" alt="image" src="https://github.com/user-attachments/assets/de1fee58-ca93-4865-9dd8-8e6266a25bbd" />
+
+
+## Part 3 — Test Stateless SSH
+
+
+### Step 6: Test SSH with Stateless Rules
+
+From the Bastion Server:
+
+```
+ssh opc@<TARGET_PRIVATE_IP>
+```
+
+Expected Result:
+
+Connection fails with Connection timed out.
+
+<img width="1251" height="112" alt="image" src="https://github.com/user-attachments/assets/16958495-8f01-4b05-93bf-206cee529836" />
+
+Why does it fail?
+
+* Request: Bastion → Target (Destination Port: 22)
+
+* Response: Target → Bastion (Source Port: 22 → Destination Port: Ephemeral)
+
+* Stateless rules do not automatically track connection state.
+
+* Return traffic must be explicitly allowed.
+
+## Part 4 — Configure Return Traffic
+
+### Step 7: Add Return Traffic Rule (Target Server)
+
+Navigate to asus_sl → Security Rules → Egress Rules → Add Egress Rule
+
+Configure:
+
+Destination CIDR: 10.0.0.0/25
+
+Protocol: TCP
+
+Source Port Range: 22
+
+Destination Port Range: 1024–65535
+
+Stateless: Yes
+
+Click Add Egress Rule.
+
+✅ Return traffic rule added on Target.
+
+<img width="1530" height="657" alt="image" src="https://github.com/user-attachments/assets/b26a2d93-8d09-47f9-b211-6984da13a212" />
+
+<img width="1507" height="56" alt="image" src="https://github.com/user-attachments/assets/8b1e839d-72be-40df-8d35-92d8532eb93a" />
+
+
+### Step 8: Add Corresponding Return Rule (Bastion Side)
+
+Navigate to hub_publicsub_sl → Security Rules → Ingress Rules → Add Ingress Rule
+
+Configure:
+
+Source CIDR: 10.0.1.0/26
+
+Protocol: TCP
+
+Source Port Range: 22
+
+Destination Port Range: 1024–65535
+
+Stateless: Yes
+
+Click Add Ingress Rule.
+
+✅ Return traffic rule added on Bastion.
+
+<img width="1512" height="682" alt="image" src="https://github.com/user-attachments/assets/4126e809-297c-4a1a-8498-c04993c0edb2" />
+
+<img width="1505" height="55" alt="image" src="https://github.com/user-attachments/assets/daed9d54-fba3-483c-a527-d0a66f6bd32a" />
+
+
+
+### 🔑 Why Port 22 and 1024–65535?
+
+* **Port 22** → SSH server port.
+
+* **1024–65535** → Ephemeral client port range.
+
+* SSH Request: Bastion → Target (Ephemeral → 22)
+
+* SSH Response: Target → Bastion (22 → Ephemeral)
+
+**📌 Easy memory trick:**
+
+* **22 = SSH Server Port**
+
+* **1024–65535 = Client Ephemeral Port Range**
+
+
+## Part 5 — Test Stateless SSH Again
+
+### Step 9: Initiate New SSH Connection
+
+From the Bastion Server:
+
+```
+ssh opc@<TARGET_PRIVATE_IP>
+```
+
+```
+ssh -i ~/keys/privkey.pem opc@10.0.1.29
+```
+Expected Result:
+
+✅ SSH Login Successful
+
+Traffic in both directions explicitly permitted.
+
+<img width="817" height="140" alt="image" src="https://github.com/user-attachments/assets/bec7c1c4-5887-471f-a897-4006460ac4e3" />
+
+<img width="1536" height="1024" alt="Copilot_20261006_223236" src="https://github.com/user-attachments/assets/8a9957ad-8f72-4141-91ea-9fe9515b6c28" />
+
+
+<img width="1536" height="1024" alt="Copilot_20261006_223420" src="https://github.com/user-attachments/assets/d8106e63-5a10-4ad5-9891-a461c6eee781" />
+
+
+
+
