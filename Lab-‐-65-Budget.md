@@ -96,3 +96,97 @@ Do not provision paid resources solely to test alert delivery; validate the conf
 
 * **Lifecycle management**: Update recipient lists and ownership as teams evolve, and remove temporary or obsolete lab budgets and rules once no longer needed.
 
+## Step-by-step guide
+
+
+### Step 1: Open Budgets
+
+* Sign in to the OCI Console.
+
+* Go to Navigation Menu → Billing & Cost Management → Budgets.
+
+* Click Create Budget.
+
+<img width="1353" height="551" alt="image" src="https://github.com/user-attachments/assets/9b178b13-5464-4d7e-8b16-8f705e37ed46" />
+
+### Step 2: Configure Budget Details
+
+Enter the basic information for your budget:
+
+* Name: Enter a descriptive name that clearly identifies the budget's purpose.
+
+> Example: Production_Monthly_Budget
+
+* Description: Provide a brief summary of what the budget tracks.
+
+> Example: This Will show the monthly budget for all the production resoureces
+
+* Budget Scope: Select the target compartment. To track spending across the entire tenancy, select the Root Compartment (Tenancy).
+
+* Tags: (Optional) Apply tags if you need tag-based cost tracking and monitoring.
+
+<img width="1338" height="410" alt="image" src="https://github.com/user-attachments/assets/b48c70ac-23c3-4cad-9626-2b44212a6b28" />
+
+
+### Step 3: Configure Budget Schedule and Amount
+
+Set the tracking period and spending limit for your budget:
+
+* Schedule: Select Monthly.
+
+* Budget Amount: Enter 10 (SGD).
+
+* Day of the Month to Begin Budget Processing: Select 1.
+
+This configuration establishes a recurring monthly budget of SGD 10, resetting on the first day of each month.
+
+<img width="1336" height="338" alt="image" src="https://github.com/user-attachments/assets/e627fe4e-3def-4d5e-a746-8eba0f33c34b" />
+
+### Step 4: Configure Budget Alert Rule
+
+Set up an alert rule to receive notifications when spending approaches your limit:
+
+* Threshold Metric: Select Actual Spend.
+
+* Threshold Type: Select Percentage of Budget.
+
+* Threshold: Enter 80 (%).
+
+With a SGD 10 budget, this triggers an alert once your actual spend reaches SGD 8. You can add additional alert rules (such as a 100% threshold) if required.
+
+<img width="1354" height="365" alt="image" src="https://github.com/user-attachments/assets/afff4f95-1921-4b16-b6d3-448c84841ece" />
+
+### Step 5: Configure Notification
+
+Set up the alert notification details:
+
+* Email Recipient: Enter the email address where you want to receive alerts.
+
+* Email Message: Provide a clear, actionable message to include in the alert.
+
+> Example: **"The Development budget has reached 80% of its configured monthly limit. Please review your current OCI spending."**
+
+<img width="1343" height="479" alt="image" src="https://github.com/user-attachments/assets/bdcc0120-5aa7-4160-aa3e-64d0f47391cf" />
+
+### Step 6: Verify the Budget
+
+Once the budget is created, open it to review and confirm that all settings are accurate:
+
+* Budget Name: Ensure the name is clear and matches your naming conventions.
+
+* Scope: Confirm the correct compartment or cost-tracking tag is selected.
+
+* Budget Amount: Verify the allocated spending limit.
+
+* Schedule: Check that the reset period (e.g., monthly) and start/end dates are accurate.
+
+* Alert Rule: Confirm the rule is active and configured as intended.
+
+* Threshold: Verify the percentage or absolute amount set to trigger the alert.
+
+* Notification Configuration: Check that the recipient email address and alert message are correctly entered.
+
+* Current Spending: Review the baseline spend tracked against the budget so far.
+
+<img width="1362" height="440" alt="image" src="https://github.com/user-attachments/assets/9b572585-1dd9-4fa3-a8a3-c9acccf46002" />
+
